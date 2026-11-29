@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Islamic Ethical Dilemma & Case Simulator — PAI Fase E</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Poppins, Open Sans, Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#1B5E4B',
+              greenDark: '#134436',
+              greenLight: '#E8F3EF',
+              gold: '#E0A526',
+              goldDark: '#C48D18',
+              goldLight: '#FDF6E4',
+              cream: '#FAF8F3',
+              ink: '#1E2925'
+            }
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Open Sans', 'sans-serif'],
+            arabic: ['Amiri', 'Noto Naskh Arabic', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --base-font-size: 16px;
+    }
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF8F3;
+      color: #1E2925;
+      font-family: 'Open Sans', sans-serif;
+      background-image: radial-gradient(#1B5E4B14 1px, transparent 1px), radial-gradient(#E0A52618 1px, #FAF8F3 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Poppins', sans-serif;
+    }
+    .font-arabic {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      line-height: 2.1;
+      direction: rtl;
+    }
+    .btn-touch {
+      min-height: 46px;
+    }
+    /* Islamic geometric subtle border accent */
+    .islamic-pattern-bar {
+      background-image: repeating-linear-gradient(
+        45deg,
+        #1B5E4B 0px,
+        #1B5E4B 10px,
+        #E0A526 10px,
+        #E0A526 14px,
+        #134436 14px,
+        #134436 24px
+      );
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-reveal {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-gold selection:text-white">
+
+  <!-- Top Ornamental Accent -->
+  <div class="h-1.5 w-full islamic-pattern-bar no-print"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-brand-green text-white shadow-md no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Brand Logo & Title -->
+      <button onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left focus:outline-none group">
+        <div class="w-11 h-11 rounded-xl bg-white/10 border border-brand-gold/50 flex items-center justify-center shrink-0 group-hover:bg-white/20 transition">
+          <!-- Custom SVG Logo: Timbangan Keadilan + Bulan Sabit + </> -->
+          <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M46 10C39 10 34 15.5 34 22.5C34 29.5 39 35 46 35C41.5 33.5 38.5 28.5 38.5 22.5C38.5 16.5 41.5 11.5 46 10Z" fill="#E0A526"/>
+            <line x1="26" y1="16" x2="26" y2="52" stroke="#FAF8F3" stroke-width="3" stroke-linecap="round"/>
+            <line x1="16" y1="52" x2="36" y2="52" stroke="#E0A526" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="11" y1="24" x2="41" y2="24" stroke="#FAF8F3" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M11 24L6 35H16L11 24Z" stroke="#E0A526" stroke-width="2" fill="#E0A52633"/>
+            <path d="M41 24L36 35H46L41 24Z" stroke="#E0A526" stroke-width="2" fill="#E0A52633"/>
+            <text x="34" y="51" fill="#E0A526" font-family="monospace" font-weight="bold" font-size="13">&lt;/&gt;</text>
+          </svg>
+        </div>
+        <div>
+          <span class="font-heading font-bold text-sm sm:text-base leading-tight block tracking-wide">Islamic Ethical Dilemma</span>
+          <span class="text-xs text-brand-gold font-semibold tracking-wider uppercase block">Pilih. Pikir. Berakhlak.</span>
+        </div>
+      </button>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Menu Utama">
+        <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition">Beranda</button>
+        <button data-nav="peta" onclick="navigateTo('peta')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition">Peta Kasus</button>
+        <button data-nav="simulator" onclick="navigateTo('simulator')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition">Simulator</button>
+        <button data-nav="dalil" onclick="navigateTo('dalil')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition">Pustaka Dalil</button>
+        <button data-nav="coach" onclick="navigateTo('coach')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition">AI Coach</button>
+        <button data-nav="kuis" onclick="navigateTo('kuis')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition">Kuis & Progres</button>
+        <button data-nav="penutup" onclick="navigateTo('penutup')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition">Penutup & Guru</button>
+      </nav>
+
+      <!-- Accessibility Font Controls & Mobile Menu Toggle -->
+      <div class="flex items-center gap-1.5">
+        <div class="flex items-center bg-brand-greenDark rounded-lg p-1 border border-white/15" title="Atur Ukuran Teks">
+          <button onclick="changeFontSize(-1)" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-white/15 transition" aria-label="Perkecil huruf">A-</button>
+          <span class="text-white/40 text-xs">|</span>
+          <button onclick="changeFontSize(1)" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-white/15 transition" aria-label="Perbesar huruf">A+</button>
+        </div>
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-lg bg-white/10 hover:bg-white/20 transition" aria-label="Buka Menu Navigasi">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-brand-greenDark border-t border-white/10 px-4 py-3 space-y-1.5">
+      <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 flex items-center justify-between">
+        <span>1. Beranda (Welcome)</span><span>&rarr;</span>
+      </button>
+      <button data-nav="peta" onclick="navigateTo('peta')" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 flex items-center justify-between">
+        <span>2. Peta Kasus (4 Unit)</span><span>&rarr;</span>
+      </button>
+      <button data-nav="simulator" onclick="navigateTo('simulator')" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 flex items-center justify-between">
+        <span>3. Simulator Keputusan</span><span>&rarr;</span>
+      </button>
+      <button data-nav="dalil" onclick="navigateTo('dalil')" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 flex items-center justify-between">
+        <span>4. Pustaka Dalil & Akhlak</span><span>&rarr;</span>
+      </button>
+      <button data-nav="coach" onclick="navigateTo('coach')" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 flex items-center justify-between">
+        <span>5. AI Reflection Coach</span><span>&rarr;</span>
+      </button>
+      <button data-nav="kuis" onclick="navigateTo('kuis')" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 flex items-center justify-between">
+        <span>6. Kuis & Dasbor Progres</span><span>&rarr;</span>
+      </button>
+      <button data-nav="penutup" onclick="navigateTo('penutup')" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 flex items-center justify-between">
+        <span>7. Penutup & Pusat Guru</span><span>&rarr;</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast / Inline Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-brand-greenDark text-white px-4 py-3 rounded-2xl shadow-xl border border-brand-gold/50 flex items-center gap-3 animate-reveal">
+    <span class="w-2.5 h-2.5 rounded-full bg-brand-gold shrink-0"></span>
+    <p id="toastMessage" class="text-sm font-medium"></p>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 1: BERANDA (WELCOME) -->
+    <!-- ========================================================= -->
+    <section id="page-beranda" class="page-section animate-reveal space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-brand-green/15 overflow-hidden">
+        <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Text & Form -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-greenLight text-brand-green text-xs font-bold tracking-wide">
+              <span>PAI & Budi Pekerti • Fase E (Kelas X SMK)</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-brand-green leading-tight">
+              Islamic Ethical Dilemma &amp; Case Simulator
+            </h1>
+
+            <p class="text-base sm:text-lg font-semibold text-brand-goldDark">
+              "Pilih. Pikir. Berakhlak." — Pilihanmu menentukan akhirnya.
+            </p>
+
+            <p class="text-gray-700 leading-relaxed">
+              Assalamu'alaikum! Selamat datang di simulator interaktif pembelajaran akhlak Islam. Latih penalaran moralmu menghadapi dilema nyata di sekolah, tempat Praktik Kerja Lapangan (PKL), dan dunia digital dengan landasan dalil Al-Qur'an dan Hadis yang shahih.
+            </p>
+
+            <!-- Input Nama Panggilan -->
+            <div class="bg-brand-cream p-5 rounded-2xl border border-brand-green/15 space-y-3">
+              <label for="studentNameInput" class="block text-sm font-bold text-brand-green">
+                Masukkan Nama Panggilanmu Sebelum Memulai:
+              </label>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <input
+                  type="text"
+                  id="studentNameInput"
+                  placeholder="Contoh: Ahmad, Aisyah, Fajar..."
+                  class="flex-1 px-4 py-3 rounded-xl border-2 border-brand-green/25 bg-white focus:border-brand-green focus:outline-none text-base font-medium"
+                />
+                <button
+                  onclick="startSimulation()"
+                  class="btn-touch px-6 py-3 rounded-xl bg-brand-gold hover:bg-brand-goldDark text-brand-ink font-heading font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 shrink-0"
+                >
+                  <span>Mulai Simulasi</span>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="text-xs text-gray-500">
+                *Privasi terjaga: cukup gunakan nama panggilan. Progres belajar tersimpan otomatis di perangkatmu.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Custom SVG Illustration: Pelajar SMK di Persimpangan Jalan -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="w-full max-w-sm bg-brand-greenLight/60 rounded-3xl p-5 border border-brand-green/15">
+              <svg viewBox="0 0 360 300" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Pelajar SMK di Persimpangan Dilema Etis">
+                <!-- Sky & Crescent -->
+                <circle cx="295" cy="52" r="24" fill="#FDF6E4"/>
+                <path d="M302 36C292 36 285 43.5 285 53C285 62.5 292 70 302 70C296 68 292 61 292 53C292 45 296 38 302 36Z" fill="#E0A526"/>
+                <!-- Geometric Stars -->
+                <circle cx="65" cy="48" r="3" fill="#E0A526"/>
+                <circle cx="115" cy="34" r="2.5" fill="#1B5E4B" fill-opacity="0.3"/>
+                <circle cx="235" cy="40" r="3" fill="#1B5E4B" fill-opacity="0.3"/>
+
+                <!-- Crossroads Path -->
+                <path d="M140 290L165 180H195L220 290H140Z" fill="#D5DFDC"/>
+                <path d="M165 180L55 125L75 108L178 162L165 180Z" fill="#E2E8E6"/>
+                <path d="M195 180L305 125L285 108L182 162L195 180Z" fill="#E2E8E6"/>
+
+                <!-- Signpost -->
+                <rect x="176" y="75" width="8" height="105" rx="4" fill="#1B5E4B"/>
+                <!-- Left Sign: Amanah & Shidiq -->
+                <path d="M92 84H176V108H92L80 96L92 84Z" fill="#1B5E4B"/>
+                <text x="102" y="100" fill="#FAF8F3" font-family="sans-serif" font-size="10" font-weight="bold">JUJUR &amp; AMANAH</text>
+                <!-- Right Sign: Tabayyun & Adil -->
+                <path d="M184 114H268L280 126L268 138H184V114Z" fill="#E0A526"/>
+                <text x="193" y="130" fill="#1E2925" font-family="sans-serif" font-size="10" font-weight="bold">TABAYYUN &amp; ADIL</text>
+
+                <!-- Student Character (SMK Student) -->
+                <circle cx="180" cy="175" r="18" fill="#F4C7A1"/>
+                <!-- Peci / Hijab style modern -->
+                <path d="M163 170C163 159 170 153 180 153C190 153 197 159 197 170H163Z" fill="#1B5E4B"/>
+                <!-- Shirt SMK -->
+                <path d="M156 238C156 212 165 196 180 196C195 196 204 212 204 238H156Z" fill="#FFFFFF" stroke="#1B5E4B" stroke-width="2.5"/>
+                <path d="M174 196L180 212L186 196" fill="#1B5E4B"/>
+                <!-- Thought bubbles -->
+                <rect x="44" y="165" width="84" height="36" rx="10" fill="#FFFFFF" stroke="#1B5E4B" stroke-width="1.5"/>
+                <text x="56" y="187" fill="#1B5E4B" font-family="monospace" font-size="11" font-weight="bold">if (amanah)</text>
+                <rect x="232" y="165" width="86" height="36" rx="10" fill="#FFFFFF" stroke="#E0A526" stroke-width="1.5"/>
+                <text x="243" y="187" fill="#1E2925" font-family="sans-serif" font-size="11" font-weight="bold">Akhlak Mulia</text>
+              </svg>
+              <p class="text-center text-xs font-semibold text-brand-green mt-2">
+                SMK Negeri 2 Takalar • Dikembangkan oleh Syamsiah, S.Pd.I
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tujuan Pembelajaran & Panduan Singkat -->
+        <div class="bg-brand-greenLight/50 border-t border-brand-green/10 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white p-5 rounded-2xl border border-brand-green/10">
+            <h2 class="font-heading font-bold text-brand-green text-base mb-2 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-brand-green text-white flex items-center justify-center text-xs">TP</span>
+              Tujuan Pembelajaran
+            </h2>
+            <p class="text-sm text-gray-700 leading-relaxed">
+              Murid mampu menganalisis dilema etis di sekolah, tempat PKL, dan media sosial serta mengambil keputusan berdasarkan nilai akhlak Islam (<strong>Shidiq, Amanah, Adil, Tabayyun</strong>) dengan landasan dalil Al-Qur'an/Hadis yang relevan.
+            </p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-brand-green/10">
+            <h2 class="font-heading font-bold text-brand-green text-base mb-2 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-brand-gold text-brand-ink flex items-center justify-center text-xs">4</span>
+              Alur Bermain &amp; Belajar
+            </h2>
+            <ol class="text-sm text-gray-700 space-y-1 list-decimal list-inside">
+              <li>Pilih 1 dari <strong>4 Unit Kasus</strong> di Peta Kasus.</li>
+              <li>Ambil keputusan &amp; amati logika koding <code>if / else</code> serta akibatnya.</li>
+              <li>Baca <strong>Pustaka Dalil</strong> &amp; diskusi reflektif dengan <strong>AI Coach</strong>.</li>
+              <li>Selesaikan <strong>Kuis Unit</strong> (Target Skor &ge; 75) untuk meraih Lencana Akhlak!</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 2: PETA KASUS (4 UNIT) -->
+    <!-- ========================================================= -->
+    <section id="page-peta" class="page-section hidden animate-reveal space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-brand-green/15 shadow-sm">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-goldDark">Langkah 1 • Pilih Skenario</span>
+          <h2 class="text-2xl font-extrabold text-brand-green">Peta Kasus Dilema Etis</h2>
+          <p class="text-sm text-gray-600 mt-1">
+            Halo <strong class="student-name-display text-brand-green">Sahabat</strong>, pilih unit kasus di bawah ini untuk menguji penalaran moralmu.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="navigateTo('beranda')" class="btn-touch px-4 py-2.5 rounded-xl border border-brand-green/25 text-brand-green font-semibold text-sm hover:bg-brand-greenLight transition">
+            &larr; Beranda
+          </button>
+          <button onclick="navigateTo('kuis')" class="btn-touch px-4 py-2.5 rounded-xl bg-brand-green text-white font-semibold text-sm hover:bg-brand-greenDark transition">
+            Lihat Dasbor Progres
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Unit Case Cards -->
+      <div id="caseMapGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 3: SIMULATOR KEPUTUSAN BERCABANG (IF/ELSE) -->
+    <!-- ========================================================= -->
+    <section id="page-simulator" class="page-section hidden animate-reveal space-y-6">
+      <!-- Top Case Switcher Bar -->
+      <div class="bg-white p-4 rounded-2xl border border-brand-green/15 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap" id="simUnitTabs">
+          <!-- Unit quick tabs rendered by JS -->
+        </div>
+        <button onclick="navigateTo('peta')" class="btn-touch px-3.5 py-2 rounded-xl border border-gray-300 text-gray-700 text-sm font-semibold hover:bg-gray-100 transition">
+          &larr; Peta Kasus
+        </button>
+      </div>
+
+      <!-- Case Narrative & Visual -->
+      <div class="bg-white rounded-3xl border border-brand-green/15 shadow-sm overflow-hidden">
+        <div class="bg-brand-green text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span id="simUnitBadge" class="text-xs font-bold uppercase tracking-wider text-brand-gold">UNIT 1</span>
+            <h2 id="simCaseTitle" class="text-xl sm:text-2xl font-bold">Judul Kasus</h2>
+          </div>
+          <span id="simAkhlakTag" class="px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">Nilai: Shidiq &amp; Amanah</span>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Case Illustration + Scenario Box -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-brand-cream p-5 rounded-2xl border border-brand-green/15">
+            <div id="simIllustration" class="md:col-span-4 flex justify-center">
+              <!-- Dynamic Thematic SVG -->
+            </div>
+            <div class="md:col-span-8 space-y-3">
+              <div class="inline-block px-2.5 py-1 rounded-lg bg-brand-goldLight text-brand-goldDark text-xs font-bold">
+                Situasi Dilema Etis
+              </div>
+              <p id="simScenarioText" class="text-base sm:text-lg text-gray-800 leading-relaxed font-medium">
+                Narasi kasus...
+              </p>
+              <p class="text-sm font-bold text-brand-green">
+                Apa keputusan yang akan kamu ambil?
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 Action Choices (A, B, C) -->
+          <div id="simChoicesContainer" class="space-y-3">
+            <!-- Buttons rendered by JS -->
+          </div>
+
+          <!-- Branching Consequence Result Card (Hidden until choice made) -->
+          <div id="simOutcomeSection" class="hidden space-y-5 pt-4 border-t-2 border-dashed border-brand-green/20 animate-reveal">
+            <!-- Educational Coding Logic Visualizer (if / else if / else) -->
+            <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 sm:p-5 font-mono text-xs sm:text-sm overflow-x-auto border border-slate-700">
+              <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-700">
+                <span class="text-brand-gold font-bold flex items-center gap-2">
+                  <span>&lt;/&gt;</span> Logika Koding Percabangan (if / else)
+                </span>
+                <span class="text-xs text-slate-400">Simulasi Algoritma Keputusan</span>
+              </div>
+              <pre id="simCodeLogic" class="leading-relaxed whitespace-pre-wrap"></pre>
+            </div>
+
+            <!-- Colored Consequence Card (Green / Yellow / Red) -->
+            <div id="simOutcomeCard" class="rounded-2xl p-6 border-2 space-y-4">
+              <div class="flex items-start gap-3">
+                <div id="simOutcomeIcon" class="w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0 font-bold"></div>
+                <div>
+                  <span id="simOutcomeLevel" class="text-xs font-extrabold uppercase tracking-wider block">STATUS KEPUTUSAN</span>
+                  <h3 id="simOutcomeHeadline" class="text-lg sm:text-xl font-bold mt-0.5">Judul Akibat</h3>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div class="bg-white/80 p-4 rounded-xl border border-black/5">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">1. Dampak bagi Diri Sendiri</h4>
+                  <p id="simImpactSelf" class="text-sm text-gray-800 leading-relaxed"></p>
+                </div>
+                <div class="bg-white/80 p-4 rounded-xl border border-black/5">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">2. Dampak bagi Orang Lain</h4>
+                  <p id="simImpactOthers" class="text-sm text-gray-800 leading-relaxed"></p>
+                </div>
+                <div class="bg-white/80 p-4 rounded-xl border border-black/5">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">3. Hubungan dengan Allah SWT</h4>
+                  <p id="simImpactAllah" class="text-sm text-gray-800 leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Next Step Action Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button onclick="resetCurrentChoice()" class="btn-touch px-5 py-3 rounded-xl border-2 border-brand-green text-brand-green font-bold text-sm hover:bg-brand-greenLight transition">
+                &#8634; Coba Pilihan Lain
+              </button>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="openRelatedDalil()" class="btn-touch px-5 py-3 rounded-xl bg-brand-green text-white font-bold text-sm hover:bg-brand-greenDark transition shadow-sm">
+                  &#128214; Lihat Dalil Terkait
+                </button>
+                <button onclick="openAICoachForCurrentUnit()" class="btn-touch px-5 py-3 rounded-xl bg-brand-gold hover:bg-brand-goldDark text-brand-ink font-bold text-sm transition shadow-sm">
+                  &#129302; Refleksi dengan AI
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 4: PUSTAKA DALIL & NILAI AKHLAK -->
+    <!-- ========================================================= -->
+    <section id="page-dalil" class="page-section hidden animate-reveal space-y-6">
+      <div class="bg-white p-6 rounded-3xl border border-brand-green/15 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-goldDark">Landasan Syariat Tervalidasi Guru</span>
+            <h2 class="text-2xl font-extrabold text-brand-green">Pustaka Dalil &amp; Nilai Akhlak</h2>
+            <p class="text-sm text-gray-600 mt-1">
+              Kumpulan ayat Al-Qur'an dan Hadis shahih sebagai landasan alasan dalam mengambil keputusan etis.
+            </p>
+          </div>
+          <button onclick="navigateTo('simulator')" class="btn-touch px-4 py-2.5 rounded-xl border border-brand-green/25 text-brand-green font-semibold text-sm hover:bg-brand-greenLight transition shrink-0">
+            &larr; Kembali ke Simulator
+          </button>
+        </div>
+
+        <!-- Filter & Search -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <div class="flex flex-wrap gap-2" id="dalilFilterBtns">
+            <button onclick="filterDalil('Semua')" data-filter="Semua" class="dalil-filter-btn btn-touch px-4 py-2 rounded-xl text-sm font-bold bg-brand-green text-white">Semua</button>
+            <button onclick="filterDalil('Shidiq')" data-filter="Shidiq" class="dalil-filter-btn btn-touch px-4 py-2 rounded-xl text-sm font-bold bg-brand-cream text-brand-green border border-brand-green/20">Shidiq (Jujur)</button>
+            <button onclick="filterDalil('Amanah')" data-filter="Amanah" class="dalil-filter-btn btn-touch px-4 py-2 rounded-xl text-sm font-bold bg-brand-cream text-brand-green border border-brand-green/20">Amanah</button>
+            <button onclick="filterDalil('Adil')" data-filter="Adil" class="dalil-filter-btn btn-touch px-4 py-2 rounded-xl text-sm font-bold bg-brand-cream text-brand-green border border-brand-green/20">Adil</button>
+            <button onclick="filterDalil('Tabayyun')" data-filter="Tabayyun" class="dalil-filter-btn btn-touch px-4 py-2 rounded-xl text-sm font-bold bg-brand-cream text-brand-green border border-brand-green/20">Tabayyun</button>
+          </div>
+          <input
+            type="text"
+            id="dalilSearchInput"
+            oninput="renderDalilList()"
+            placeholder="Cari kata kunci atau surah..."
+            class="sm:ml-auto px-4 py-2.5 rounded-xl border border-brand-green/25 bg-brand-cream focus:bg-white focus:border-brand-green focus:outline-none text-sm"
+          />
+        </div>
+      </div>
+
+      <!-- Dalil Cards List -->
+      <div id="dalilListContainer" class="space-y-5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 5: AI REFLECTION COACH ("SAHABAT REFLEKSI") -->
+    <!-- ========================================================= -->
+    <section id="page-coach" class="page-section hidden animate-reveal space-y-6">
+      <!-- Fixed Non-Fatwa Disclaimer Banner -->
+      <div class="bg-amber-50 border-l-4 border-brand-gold p-4 rounded-2xl shadow-sm flex items-start gap-3">
+        <span class="text-xl shrink-0" aria-hidden="true">&#9888;&#65039;</span>
+        <div class="text-sm text-amber-950">
+          <strong class="font-bold">Catatan Penting (Bukan Fatwa):</strong> AI ini adalah asisten refleksi pendidikan (<em>Sahabat Refleksi</em>), <strong>bukan pemberi fatwa agama</strong>. AI hanya mengajukan pertanyaan pemantik dan merujuk Pustaka Dalil tervalidasi. Untuk hukum agama mendalam, konsultasikan langsung dengan <strong>Ibu Syamsiah, S.Pd.I (Guru PAI)</strong> atau Ulama.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left/Main: Chat Interface -->
+        <div class="lg:col-span-8 bg-white rounded-3xl border border-brand-green/15 shadow-sm flex flex-col overflow-hidden">
+          <!-- Chat Header -->
+          <div class="bg-brand-green text-white px-6 py-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-brand-gold text-brand-ink flex items-center justify-center font-heading font-extrabold text-lg shrink-0">
+                SR
+              </div>
+              <div>
+                <h2 class="font-heading font-bold text-base sm:text-lg">Sahabat Refleksi (AI Coach)</h2>
+                <p class="text-xs text-brand-goldLight">Pendamping Penalaran Moral &amp; Penyusunan Refleksi</p>
+              </div>
+            </div>
+            <select id="coachUnitSelect" onchange="switchCoachUnit(this.value)" class="bg-brand-greenDark text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl border border-white/20 focus:outline-none">
+              <option value="1">Unit 1: Jujur &amp; Amanah</option>
+              <option value="2">Unit 2: Tabayyun &amp; Hoaks</option>
+              <option value="3">Unit 3: Adil &amp; Anti-Bullying</option>
+              <option value="4">Unit 4: Etika Digital &amp; KA</option>
+            </select>
+          </div>
+
+          <!-- Chat Messages Feed -->
+          <div id="chatMessagesBox" class="p-5 space-y-4 h-96 overflow-y-auto bg-brand-cream/60">
+            <!-- Messages rendered by JS -->
+          </div>
+
+          <!-- Chat Input Form -->
+          <form onsubmit="handleChatSubmit(event)" class="p-4 bg-white border-t border-brand-green/10 flex gap-2">
+            <input
+              type="text"
+              id="chatUserInput"
+              placeholder="Tulis jawaban reflektif atau alasan keputusanmu di sini..."
+              class="flex-1 px-4 py-3 rounded-xl border border-brand-green/25 bg-brand-cream focus:bg-white focus:border-brand-green focus:outline-none text-sm sm:text-base"
+              required
+            />
+            <button type="submit" id="chatSendBtn" class="btn-touch px-5 py-3 rounded-xl bg-brand-green hover:bg-brand-greenDark text-white font-bold text-sm transition shrink-0">
+              Kirim
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Jurnal Refleksi 4-5 Kalimat & Dalil Pendukung -->
+        <div class="lg:col-span-4 space-y-5">
+          <!-- Related Dalil Quick Card -->
+          <div class="bg-white p-5 rounded-3xl border border-brand-green/15 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-heading font-bold text-brand-green text-sm">Dalil Rujukan Unit Ini</h3>
+              <button onclick="toggleCoachDalilCard()" class="text-xs font-bold text-brand-goldDark underline">
+                Tampilkan / Sembunyikan
+              </button>
+            </div>
+            <div id="coachDalilPreview" class="bg-brand-greenLight/60 p-4 rounded-2xl space-y-2 border border-brand-green/15">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Final Reflection Journal Box (4-5 sentences indicator) -->
+          <div class="bg-white p-5 rounded-3xl border border-brand-green/15 shadow-sm space-y-3">
+            <h3 class="font-heading font-bold text-brand-green text-base">Jurnal Refleksi Diri</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Susun kesimpulan refleksimu (<strong>4–5 kalimat</strong>) yang memuat keputusanmu, nilai akhlak, dalil rujukan, dan penerapannya sehari-hari.
+            </p>
+            <textarea
+              id="reflectionJournalInput"
+              rows="5"
+              oninput="updateSentenceCounter()"
+              placeholder="Contoh: Pada kasus PKL ini, saya memilih jujur mengingatkan kasir. Keputusan ini mencerminkan nilai shidiq dan amanah..."
+              class="w-full p-3.5 rounded-xl border border-brand-green/25 bg-brand-cream focus:bg-white focus:border-brand-green focus:outline-none text-sm leading-relaxed"
+            ></textarea>
+            <div class="flex items-center justify-between text-xs">
+              <span id="sentenceCountBadge" class="font-bold text-gray-600">Jumlah kalimat: 0 (Target: 4–5 kalimat)</span>
+            </div>
+            <div class="flex flex-col gap-2 pt-1">
+              <button onclick="saveReflectionJournal()" class="btn-touch w-full py-2.5 px-4 rounded-xl bg-brand-gold hover:bg-brand-goldDark text-brand-ink font-bold text-sm transition shadow-sm">
+                &#128190; Simpan Refleksi ke Jurnal
+              </button>
+              <button onclick="startUnitQuizFromCoach()" class="btn-touch w-full py-2.5 px-4 rounded-xl bg-brand-green hover:bg-brand-greenDark text-white font-bold text-sm transition">
+                Lanjut ke Kuis Unit &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 6: KUIS & DASBOR PROGRES -->
+    <!-- ========================================================= -->
+    <section id="page-kuis" class="page-section hidden animate-reveal space-y-8">
+      <!-- Interactive Quiz Box -->
+      <div class="bg-white rounded-3xl border border-brand-green/15 shadow-sm overflow-hidden">
+        <div class="bg-brand-green text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-gold">Evaluasi Pemahaman &amp; Dalil</span>
+            <h2 class="text-xl sm:text-2xl font-bold">Kuis Studi Kasus Interaktif</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="quizUnitSelector" class="text-xs font-semibold">Pilih Unit:</label>
+            <select id="quizUnitSelector" onchange="loadQuizUnit(this.value)" class="bg-brand-greenDark text-white text-sm font-bold px-3 py-2 rounded-xl border border-white/20 focus:outline-none">
+              <option value="1">Unit 1: Jujur &amp; Amanah</option>
+              <option value="2">Unit 2: Tabayyun &amp; Hoaks</option>
+              <option value="3">Unit 3: Adil &amp; Anti-Bullying</option>
+              <option value="4">Unit 4: Etika Digital &amp; KA</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="quizContainer" class="p-6 sm:p-8">
+          <!-- Quiz question / result rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Dasbor Progres & Lencana Akhlak -->
+      <div class="bg-white rounded-3xl border border-brand-green/15 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-brand-green">
+              Dasbor Progres &amp; Lencana Akhlak (<span class="student-name-display">Murid</span>)
+            </h2>
+            <p class="text-sm text-gray-600">
+              Target ketuntasan (KKM) setiap unit adalah <strong>skor minimal 75</strong>.
+            </p>
+          </div>
+          <button onclick="navigateTo('penutup')" class="btn-touch px-5 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-goldDark text-brand-ink font-bold text-sm transition shadow-sm">
+            Selesai &amp; Lihat Laporan &rarr;
+          </button>
+        </div>
+
+        <!-- 4 Akhlak Badges -->
+        <div>
+          <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-gray-500 mb-3">Koleksi Lencana Akhlak</h3>
+          <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Unit Score Cards -->
+        <div>
+          <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-gray-500 mb-3">Rekap Skor &amp; Status Unit</h3>
+          <div id="unitProgressGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 7: PENUTUP & PUSAT GURU -->
+    <!-- ========================================================= -->
+    <section id="page-penutup" class="page-section hidden animate-reveal space-y-8">
+      <!-- Student Summary & Export Card -->
+      <div class="bg-white rounded-3xl border border-brand-green/15 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-greenLight text-brand-green text-xs font-bold mb-2">
+              Halaman Penutup • Laporan Capaian Murid
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-green">
+              Alhamdulillah, Selamat <span class="student-name-display">Sahabat</span>!
+            </h2>
+            <p class="text-sm text-gray-600 mt-1">
+              Berikut ringkasan keputusan, skor kuis, dan jurnal refleksimu untuk dikirimkan kepada Guru PAI (<strong>Ibu Syamsiah, S.Pd.I</strong>).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button onclick="copyStudentReport()" class="btn-touch px-4 py-2.5 rounded-xl bg-brand-green hover:bg-brand-greenDark text-white font-bold text-sm transition">
+              &#128203; Salin Laporan Belajar
+            </button>
+            <button onclick="window.print()" class="btn-touch px-4 py-2.5 rounded-xl border-2 border-brand-green text-brand-green font-bold text-sm hover:bg-brand-greenLight transition">
+              &#128424; Cetak / Simpan PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Report Summary Body -->
+        <div id="studentReportSummary" class="space-y-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div class="bg-brand-cream p-5 rounded-2xl border border-brand-green/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 no-print">
+          <div>
+            <h3 class="font-heading font-bold text-brand-green text-base">Umpan Balik &amp; Pengumpulan Tugas</h3>
+            <p class="text-xs text-gray-600 mt-0.5">
+              Salin laporan belajarmu di atas, lalu tempelkan pada formulir Google Form kelas atau kirimkan saat diskusi kelas bersama Ibu Syamsiah, S.Pd.I.
+            </p>
+          </div>
+          <button onclick="navigateTo('beranda')" class="btn-touch px-4 py-2.5 rounded-xl bg-white border border-brand-green/30 text-brand-green font-bold text-sm hover:bg-brand-greenLight transition shrink-0">
+            Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+
+      <!-- Pusat Guru (Teacher Dashboard protected by PIN 1234) -->
+      <div class="bg-white rounded-3xl border-2 border-brand-gold/50 shadow-sm p-6 sm:p-8 space-y-5 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-brand-goldDark">Area Pendidik • SMK Negeri 2 Takalar</span>
+            <h2 class="text-xl font-extrabold text-brand-green">Pusat Guru (Rekap &amp; Panduan Diskusi Kelas)</h2>
+          </div>
+          <span class="text-xs bg-brand-goldLight text-brand-goldDark font-bold px-3 py-1.5 rounded-full">
+            Guru: Syamsiah, S.Pd.I
+          </span>
+        </div>
+
+        <!-- PIN Lock View -->
+        <div id="teacherPinLock" class="bg-brand-cream p-5 rounded-2xl border border-brand-green/15 max-w-md space-y-3">
+          <p class="text-sm text-gray-700 font-medium">
+            Masukkan PIN Guru untuk membuka rekap progres kelas dan panduan diskusi (PIN Simulasi: <strong>1234</strong>):
+          </p>
+          <div class="flex gap-2">
+            <input
+              type="password"
+              id="teacherPinInput"
+              maxlength="6"
+              placeholder="PIN (1234)"
+              class="flex-1 px-4 py-2.5 rounded-xl border border-brand-green/25 bg-white focus:border-brand-green focus:outline-none text-sm font-bold tracking-widest"
+            />
+            <button onclick="unlockTeacherCenter()" class="btn-touch px-5 py-2.5 rounded-xl bg-brand-green text-white font-bold text-sm hover:bg-brand-greenDark transition">
+              Buka Pusat Guru
+            </button>
+          </div>
+        </div>
+
+        <!-- Teacher Unlocked Content -->
+        <div id="teacherUnlockedContent" class="hidden space-y-6 animate-reveal">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-brand-greenLight/60 p-5 rounded-2xl border border-brand-green/15 space-y-2">
+              <h3 class="font-heading font-bold text-brand-green text-base">Panduan Penguatan Diskusi Kelas</h3>
+              <ul class="text-sm text-gray-700 space-y-1.5 list-disc list-inside">
+                <li><strong>Unit 1 (PKL):</strong> Tekankan bahwa keberkahan rezeki dimulai dari kejujuran kecil saat dipercaya industri.</li>
+                <li><strong>Unit 2 (Hoaks):</strong> Latih kebiasaan <em>tabayyun</em> (cek sumber &amp; fakta) sebelum meneruskan pesan grup WA.</li>
+                <li><strong>Unit 3 (Perundungan):</strong> Bangun empati dan keberanian menjadi <em>upstander</em> membela teman yang dizalimi.</li>
+                <li><strong>Unit 4 (Etika AI):</strong> Tegaskan bahwa AI adalah alat bantu berpikir, bukan alat plagiarisme tugas.</li>
+              </ul>
+            </div>
+            <div class="bg-brand-cream p-5 rounded-2xl border border-brand-green/15 space-y-3">
+              <h3 class="font-heading font-bold text-brand-green text-base">Rekap Aktivitas Sesi Perangkat Ini</h3>
+              <div id="teacherStudentRecap" class="text-sm text-gray-700 space-y-2">
+                <!-- Populated by JS -->
+              </div>
+              <button onclick="resetAllProgress()" class="text-xs text-red-600 font-bold underline pt-2">
+                Reset Data Sesi Perangkat Ini
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-greenDark text-white/85 text-xs py-6 px-4 mt-10 no-print">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div>
+        <p class="font-heading font-bold text-white text-sm">Islamic Ethical Dilemma &amp; Case Simulator</p>
+        <p class="text-white/70 mt-0.5">Karya Digital Pembelajaran PAI &amp; Budi Pekerti Fase E • Syamsiah, S.Pd.I — SMK Negeri 2 Takalar</p>
+      </div>
+      <div class="text-brand-gold font-semibold">
+        Pilih. Pikir. Berakhlak.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & DATA -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. DATA DALIL TERVALIDASI (PUSTAKA DALIL & NILAI AKHLAK)
+    // ---------------------------------------------------------
+    const DALIL_DATA = [
+      {
+        id: 'dalil-shidiq-1',
+        nilai: 'Shidiq',
+        unitId: 1,
+        sumber: 'QS. At-Taubah [9]: 119',
+        arab: 'يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَكُونُوا مَعَ الصَّادِقِينَ',
+        terjemah: '“Wahai orang-orang yang beriman! Bertakwalah kepada Allah, dan bersamalah kamu dengan orang-orang yang benar (jujur).”',
+        penjelasan: 'Shidiq berarti benar dan jujur dalam perkataan, niat, serta perbuatan. Dalam dunia kerja dan sekolah, kejujuran menjadi fondasi utama kepercayaan dan keberkahan hidup.'
+      },
+      {
+        id: 'dalil-shidiq-2',
+        nilai: 'Shidiq',
+        unitId: 4,
+        sumber: 'HR. Bukhari No. 6094 & Muslim No. 2607',
+        arab: 'عَلَيْكُمْ بِالصِّدْقِ فَإِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ',
+        terjemah: '“Hendaklah kalian selalu berlaku jujur, karena kejujuran membawa kepada kebaikan, dan kebaikan mengantarkan seseorang ke surga.”',
+        penjelasan: 'Kejujuran akademik—seperti tidak menyalin karya orang lain atau mengklaim hasil kecerdasan artifisial (AI) sebagai karya murni pribadi—merupakan bagian dari sifat shidiq.'
+      },
+      {
+        id: 'dalil-amanah-1',
+        nilai: 'Amanah',
+        unitId: 1,
+        sumber: 'QS. An-Nisa [4]: 58',
+        arab: 'إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا وَإِذَا حَكَمْتُم بَيْنَ النَّاسِ أَن تَحْكُمُوا بِالْعَدْلِ',
+        terjemah: '“Sesungguhnya Allah menyuruh kamu menyampaikan amanat kepada yang berhak menerimanya, dan apabila kamu menetapkan hukum di antara manusia hendaklah kamu menetapkannya dengan adil.”',
+        penjelasan: 'Amanah adalah sikap bertanggung jawab dan dapat dipercaya menjaga titipan, tugas, maupun hak orang lain—termasuk menjaga harta dan reputasi tempat praktik kerja (PKL).'
+      },
+      {
+        id: 'dalil-tabayyun-1',
+        nilai: 'Tabayyun',
+        unitId: 2,
+        sumber: 'QS. Al-Hujurat [49]: 6',
+        arab: 'يَا أَيُّهَا الَّذِينَ آمَنُوا إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا أَن تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَىٰ مَا فَعَلْتُمْ نَادِمِينَ',
+        terjemah: '“Wahai orang-orang yang beriman! Jika seseorang yang fasik datang kepadamu membawa suatu berita, maka telitilah kebenarannya, agar kamu tidak mencelakakan suatu kaum karena kebodohan (kecerobohan), yang akhirnya kamu menyesali perbuatanmu itu.”',
+        penjelasan: 'Tabayyun berarti meneliti, memverifikasi, dan memastikan kebenaran informasi sebelum mempercayai atau menyebarkannya di media sosial agar terhindar dari fitnah dan hoaks.'
+      },
+      {
+        id: 'dalil-adil-1',
+        nilai: 'Adil',
+        unitId: 3,
+        sumber: 'QS. Al-Ma’idah [5]: 8',
+        arab: 'يَا أَيُّهَا الَّذِينَ آمَنُوا كُونُوا قَوَّامِينَ لِلَّهِ شُهَدَاءَ بِالْقِسْطِ ۖ وَلَا يَجْرِمَنَّكُمْ شَنَآنُ قَوْمٍ عَلَىٰ أَلَّا تَعْدِلُوا ۚ اعْدِلُوا هُوَ أَقْرَبُ لِلتَّقْوَىٰ',
+        terjemah: '“Wahai orang-orang yang beriman! Jadilah kamu sebagai penegak keadilan karena Allah, (ketika) menjadi saksi dengan adil. Dan janganlah kebencianmu terhadap suatu kaum mendorong kamu untuk berlaku tidak adil. Berlaku adillah. Karena (adil) itu lebih dekat kepada takwa.”',
+        penjelasan: 'Adil adalah menempatkan sesuatu pada tempatnya, membela hak pihak yang dizalimi, serta menolak perundungan (bullying) meskipun dilakukan oleh teman dekat sendiri.'
+      },
+      {
+        id: 'dalil-privasi-1',
+        nilai: 'Amanah',
+        unitId: 4,
+        sumber: 'QS. Al-Hujurat [49]: 12 & HR. Muslim No. 2564',
+        arab: 'يَا أَيُّهَا الَّذِينَ آمَنُوا اجْتَنِبُوا كَثِيرًا مِّنَ الظَّنِّ إِنَّ بَعْضَ الظَّنِّ إِثْمٌ ۖ وَلَا تَجَسَّسُوا',
+        terjemah: '“Wahai orang-orang yang beriman! Jauhilah banyak dari prasangka, sesungguhnya sebagian prasangka itu dosa, dan janganlah kamu mencari-cari kesalahan orang lain...”',
+        penjelasan: 'Menjaga privasi digital, tidak menyebarkan foto atau aib teman tanpa izin, serta menjauhi plagiarisme adalah wujud nyata menjaga amanah dan kehormatan sesama muslim.'
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. DATA 4 UNIT KASUS SIMULATOR BERCABANG
+    // ---------------------------------------------------------
+    const CASES_DATA = [
+      {
+        id: 1,
+        unitLabel: 'Unit 1',
+        title: 'Jujur & Amanah di Tempat Kerja/PKL',
+        akhlak: 'Shidiq & Amanah',
+        badgeName: 'Lencana Amanah',
+        difficulty: 'Mudah',
+        difficultyColor: 'bg-emerald-100 text-emerald-800',
+        summary: 'Kamu melihat selisih uang kembalian pelanggan saat bertugas di meja kasir tempat PKL.',
+        scenario: 'Saat menjalani Praktik Kerja Lapangan (PKL) di sebuah toko swalayan, kamu membantu di bagian kasir yang sedang ramai. Kamu menyadari senior kasir tidak sengaja memberikan uang kembalian berlebih sebesar Rp50.000 kepada seorang pelanggan yang hendak melangkah keluar pintu. Senior kasir tidak menyadarinya karena sibuk melayani antrean berikutnya. Apa yang kamu lakukan?',
+        svgIllustration: `
+          <svg viewBox="0 0 220 180" class="w-44 h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="120" width="180" height="40" rx="10" fill="#1B5E4B"/>
+            <rect x="45" y="75" width="75" height="45" rx="8" fill="#FFFFFF" stroke="#1B5E4B" stroke-width="2.5"/>
+            <rect x="55" y="85" width="55" height="16" rx="4" fill="#E8F3EF"/>
+            <text x="61" y="96" fill="#1B5E4B" font-family="monospace" font-size="10" font-weight="bold">+Rp50.000</text>
+            <circle cx="155" cy="68" r="16" fill="#F4C7A1"/>
+            <path d="M140 64C140 54 146 49 155 49C164 49 170 54 170 64H140Z" fill="#1B5E4B"/>
+            <path d="M135 120C135 100 143 88 155 88C167 88 175 100 175 120H135Z" fill="#E0A526"/>
+            <rect x="122" y="102" width="26" height="14" rx="3" fill="#86EFAC" stroke="#166534" stroke-width="1.5"/>
+          </svg>
+        `,
+        choices: [
+          {
+            key: 'A',
+            text: 'Diam saja karena merasa itu bukan tanggung jawabmu dan takut dianggap mencampuri urusan senior.',
+            level: 'kurang',
+            levelLabel: 'Kurang Tepat (Perlu Evaluasi Akhlak)',
+            headline: 'Membiarkan Kerugian Terjadi Demi Menghindari Rasa Sungkan',
+            codeSnippet: `if (pilihan === "A") {\n  status = "Pasif / Membiarkan Kelalaian";\n  amanahTerjaga = false; // Toko mengalami kerugian\n  return "Kurang Tepat: Diam saat melihat kesalahan merugikan amanah kerja.";\n}`,
+            impactSelf: 'Muncul rasa bersalah dalam hati karena mengetahui kebenaran namun memilih diam.',
+            impactOthers: 'Toko mengalami kerugian finansial dan senior kasir bisa terkena teguran saat tutup buku.',
+            impactAllah: 'Kurang menunaikan sikap amanah dan tolong-menolong dalam kebaikan (ta’awun ‘alal birri).'
+          },
+          {
+            key: 'B',
+            text: 'Segera mengingatkan senior kasir dengan sopan dan membantu memanggil pelanggan dengan santun sebelum keluar toko.',
+            level: 'baik',
+            levelLabel: 'Keputusan Terbaik (Berakhlak Mulia)',
+            headline: 'Sigap Menjaga Amanah & Kejujuran dengan Cara yang Santun',
+            codeSnippet: `else if (pilihan === "B") {\n  status = "Shidiq & Amanah";\n  amanahTerjaga = true; // Hak toko & pelanggan terlindungi\n  return "Sangat Baik: Jujur, cepat tanggap, dan menjaga kehormatan senior.";\n}`,
+            impactSelf: 'Melatih keberanian moral, integritas profesional, dan ketenangan batin.',
+            impactOthers: 'Toko terhindar dari kerugian, senior kasir terbantu tanpa dipermalukan, dan pelanggan tetap dilayani dengan ramah.',
+            impactAllah: 'Menjalankan perintah Allah dalam QS. An-Nisa: 58 untuk menunaikan amanah kepada yang berhak.'
+          },
+          {
+            key: 'C',
+            text: 'Membiarkan pelanggan pergi dulu, lalu baru memberi tahu pembimbing PKL setelah jam pulang kerja selesai.',
+            level: 'pertimbangkan',
+            levelLabel: 'Perlu Dipertimbangkan (Niat Baik, Waktu Terlambat)',
+            headline: 'Niat Jujur Sudah Ada, Namun Penanganan Terlambat',
+            codeSnippet: `else {\n  status = "Jujur Terlambat";\n  amanahTerjaga = "Sebagian"; // Uang sudah terlanjur dibawa pelanggan\n  return "Perlu Dipertimbangkan: Kejujuran perlu disertai tindakan cepat.";\n}`,
+            impactSelf: 'Kamu sudah berniat jujur melaporkan, namun masih ragu bertindak di saat genting.',
+            impactOthers: 'Uang sudah terlanjur terbawa keluar sehingga toko tetap sulit menagihnya kembali.',
+            impactAllah: 'Allah menghargai niat jujurmu, namun Islam mengajarkan bersegera dalam kebaikan (fastabiqul khairat).'
+          }
+        ],
+        coachPromptIntro: 'Assalamu’alaikum! Di Unit 1 (PKL di kasir), kamu menghadapi dilema antara menjaga perasaan senior atau menyelamatkan amanah keuangan toko. Nilai akhlak apa yang paling kamu pertimbangkan dalam keputusanmu tadi, dan mengapa?'
+      },
+      {
+        id: 2,
+        unitLabel: 'Unit 2',
+        title: 'Tabayyun & Hoaks di Media Sosial',
+        akhlak: 'Tabayyun',
+        badgeName: 'Lencana Tabayyun',
+        difficulty: 'Sedang',
+        difficultyColor: 'bg-amber-100 text-amber-800',
+        summary: 'Pesan berantai viral di grup WhatsApp menuduh seorang siswa berbuat curang tanpa bukti jelas.',
+        scenario: 'Di grup WhatsApp angkatan, beredar pesan berantai yang menyertakan foto buram dan tuduhan bahwa salah satu pengurus OSIS menggelapkan dana kegiatan sekolah. Pesan tersebut bertuliskan: "Sebarkan ke semua grup biar semua tahu!". Banyak teman langsung ikut berkomentar pedas dan meneruskannya. Bagaimana sikapmu?',
+        svgIllustration: `
+          <svg viewBox="0 0 220 180" class="w-44 h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="65" y="20" width="90" height="140" rx="16" fill="#1E2925"/>
+            <rect x="72" y="32" width="76" height="114" rx="10" fill="#FAF8F3"/>
+            <rect x="80" y="45" width="60" height="24" rx="6" fill="#FEE2E2"/>
+            <text x="87" y="60" fill="#991B1B" font-family="sans-serif" font-size="9" font-weight="bold">VIRAL! HOAKS?</text>
+            <circle cx="110" cy="105" r="20" stroke="#1B5E4B" stroke-width="3" fill="#E8F3EF"/>
+            <line x1="124" y1="119" x2="138" y2="133" stroke="#E0A526" stroke-width="4" stroke-linecap="round"/>
+            <text x="104" y="110" fill="#1B5E4B" font-family="sans-serif" font-size="14" font-weight="bold">?</text>
+          </svg>
+        `,
+        choices: [
+          {
+            key: 'A',
+            text: 'Langsung meneruskan (forward) pesan tersebut ke grup kelas lain agar teman-teman ikut waspada.',
+            level: 'kurang',
+            levelLabel: 'Kurang Tepat (Menyebarkan Fitnah/Hoaks)',
+            headline: 'Ikut Menjadi Mata Rantai Penyebar Berita Belum Terbukti',
+            codeSnippet: `if (pilihan === "A") {\n  tabayyun = false;\n  status = "Menyebarkan Berita Tanpa Verifikasi";\n  return "Kurang Tepat: Berisiko menyebarkan fitnah dan ghibah massal.";\n}`,
+            impactSelf: 'Terjebak sikap tergesa-gesa dan kehilangan kredibilitas jika berita ternyata hoaks.',
+            impactOthers: 'Nama baik pengurus OSIS tercemar secara luas sebelum ada klarifikasi resmi.',
+            impactAllah: 'Melanggar perintah tabayyun dalam QS. Al-Hujurat: 6 dan terancam dosa menyebarkan kebohongan.'
+          },
+          {
+            key: 'B',
+            text: 'Tidak meneruskan pesan, mengingatkan grup secara santun untuk menahan komentar, lalu mengonfirmasi langsung ke pembina OSIS.',
+            level: 'baik',
+            levelLabel: 'Keputusan Terbaik (Mengamalkan Tabayyun)',
+            headline: 'Memutus Rantai Hoaks & Mengedepankan Klarifikasi Resmi',
+            codeSnippet: `else if (pilihan === "B") {\n  tabayyun = true;\n  status = "Klarifikasi ke Sumber Terpercaya";\n  return "Sangat Baik: Menerapkan QS. Al-Hujurat: 6 secara bijak.";\n}`,
+            impactSelf: 'Menjadi pribadi yang kritis, tenang, dan bijak bermedia sosial.',
+            impactOthers: 'Meredam kegaduhan di grup serta melindungi kehormatan sesama teman dari fitnah.',
+            impactAllah: 'Mengamalkan perintah Allah untuk bertabayyun dan menjaga lisan/jempol dari menyakiti sesama.'
+          },
+          {
+            key: 'C',
+            text: 'Diam saja di grup tanpa meneruskan pesan, tetapi diam-diam membicarakannya bersama teman sebangku.',
+            level: 'pertimbangkan',
+            levelLabel: 'Perlu Dipertimbangkan (Aman di Grup, Belum Bijak)',
+            headline: 'Berhenti Menyebar di Grup, Namun Masih Terjebak Ghibah',
+            codeSnippet: `else {\n  tabayyun = false;\n  status = "Tidak Forward, Tapi Ghibah Lisan";\n  return "Perlu Dipertimbangkan: Hindari membicarakan keburukan tanpa bukti.";\n}`,
+            impactSelf: 'Terhindar dari jejak digital hoaks, namun hati masih dipenuhi prasangka (su’udzon).',
+            impactOthers: 'Rumor tetap menyebar dari mulut ke mulut di lingkungan sekolah.',
+            impactAllah: 'Allah melarang prasangka buruk dan ghibah dalam QS. Al-Hujurat: 12.'
+          }
+        ],
+        coachPromptIntro: 'Halo! Pada Unit 2 tentang pesan viral di WhatsApp, mengapa sikap tabayyun sangat penting sebelum kita menekan tombol "forward"? Bagaimana dampak keputusanmu terhadap nama baik orang lain?'
+      },
+      {
+        id: 3,
+        unitLabel: 'Unit 3',
+        title: 'Adil & Anti-Perundungan (Cyberbullying)',
+        akhlak: 'Adil',
+        badgeName: 'Lencana Adil',
+        difficulty: 'Sedang',
+        difficultyColor: 'bg-amber-100 text-amber-800',
+        summary: 'Teman sekelas dijadikan bahan stiker ejekan di grup obrolan oleh geng populer di kelas.',
+        scenario: 'Seorang siswa pindahan dari daerah terpencil memiliki logat bicara yang khas. Beberapa teman sekelas membuat stiker WhatsApp dari foto wajahnya tanpa izin dan menertawakannya di grup kelas. Jika kamu membela, kamu khawatir akan dijauhi oleh kelompok teman dekatmu itu. Apa tindakanmu?',
+        svgIllustration: `
+          <svg viewBox="0 0 220 180" class="w-44 h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M110 26L162 48V92C162 125 140 148 110 158C80 148 58 125 58 92V48L110 26Z" fill="#1B5E4B"/>
+            <path d="M110 38L150 55V90C150 116 133 135 110 144C87 135 70 116 70 90V55L110 38Z" fill="#E8F3EF"/>
+            <path d="M95 92L105 102L127 80" stroke="#E0A526" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `,
+        choices: [
+          {
+            key: 'A',
+            text: 'Ikut mengirim stiker tertawa supaya dianggap kompak dan tidak dijauhi teman sekelompok.',
+            level: 'kurang',
+            levelLabel: 'Kurang Tepat (Ikut Melakukan Kezaliman)',
+            headline: 'Mengorbankan Keadilan Demi Penerimaan Kelompok',
+            codeSnippet: `if (pilihan === "A") {\n  keadilan = false;\n  status = "Ikut Merundung (Bully)";\n  return "Kurang Tepat: Merendahkan sesama manusia dilarang dalam Islam.";\n}`,
+            impactSelf: 'Kehilangan prinsip diri dan membiasakan hati meremehkan orang lain.',
+            impactOthers: 'Korban mengalami tekanan mental, minder, dan merasa terasing di sekolah baru.',
+            impactAllah: 'Melanggar larangan mengolok-olok sesama (QS. Al-Hujurat: 11) dan berlaku zalim.'
+          },
+          {
+            key: 'B',
+            text: 'Menegur di grup dengan bahasa tegas namun santun agar menghentikan stiker ejekan, serta menyapa dan menguatkan siswa pindahan tersebut.',
+            level: 'baik',
+            levelLabel: 'Keputusan Terbaik (Menegakkan Keadilan)',
+            headline: 'Berani Membela Kebenaran & Menghormati Martabat Sesama',
+            codeSnippet: `else if (pilihan === "B") {\n  keadilan = true;\n  status = "Upstander / Penegak Keadilan";\n  return "Sangat Baik: Menolak kezaliman dan memuliakan sesama.";\n}`,
+            impactSelf: 'Tumbuh menjadi pribadi berkarakter kuat, adil, dan memiliki empati tinggi.',
+            impactOthers: 'Korban merasa terlindungi dan suasana kelas menjadi lebih sehat serta inklusif.',
+            impactAllah: 'Menjalankan perintah QS. Al-Ma’idah: 8 untuk berdiri menegakkan keadilan karena Allah.'
+          },
+          {
+            key: 'C',
+            text: 'Tidak ikut mengirim stiker di grup, namun membiarkan ejekan terus berlanjut tanpa melapor ke wali kelas atau guru BK.',
+            level: 'pertimbangkan',
+            levelLabel: 'Perlu Dipertimbangkan (Bystander Pasif)',
+            headline: 'Tidak Ikut Menyakiti, Namun Membiarkan Kezaliman Terjadi',
+            codeSnippet: `else {\n  keadilan = "Pasif";\n  status = "Bystander (Penonton)";\n  return "Perlu Dipertimbangkan: Diam melihat perundungan membuat pelaku merasa benar.";\n}`,
+            impactSelf: 'Merasa aman secara sosial, namun hati gelisah melihat ketidakadilan.',
+            impactOthers: 'Perundungan terus berulang karena tidak ada yang menghentikan atau melaporkan.',
+            impactAllah: 'Rasulullah SAW memerintahkan kita mencegah kemungkaran sesuai kemampuan (HR. Muslim).'
+          }
+        ],
+        coachPromptIntro: 'Selamat datang di sesi refleksi Unit 3! Menghadapi tekanan teman sebaya saat terjadi perundungan memang tidak mudah. Menurutmu, bagaimana cara bersikap adil sesuai QS. Al-Ma’idah: 8 tanpa memicu permusuhan baru?'
+      },
+      {
+        id: 4,
+        unitLabel: 'Unit 4',
+        title: 'Etika Digital & Penggunaan Kecerdasan Artifisial (KA)',
+        akhlak: 'Shidiq & Amanah Digital',
+        badgeName: 'Lencana Shidiq',
+        difficulty: 'Menantang',
+        difficultyColor: 'bg-rose-100 text-rose-800',
+        summary: 'Dilema plagiarisme tugas menggunakan AI dan menjaga privasi data teman di ruang digital.',
+        scenario: 'Besok adalah batas pengumpulan makalah proyek kejuruan. Temanmu menawarkan file makalah hasil salin-tempel penuh (copy-paste) dari AI tanpa dibaca ulang, sekaligus menyertakan tangkapan layar percakapan pribadi teman lain sebagai bahan contoh tanpa izin pemiliknya. Ia mengajakmu memakai template yang sama agar cepat selesai. Bagaimana keputusanmu?',
+        svgIllustration: `
+          <svg viewBox="0 0 220 180" class="w-44 h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="45" y="34" width="130" height="90" rx="12" fill="#1B5E4B"/>
+            <rect x="54" y="43" width="112" height="72" rx="6" fill="#FAF8F3"/>
+            <path d="M32 124H188L178 138H42L32 124Z" fill="#E0A526"/>
+            <text x="72" y="75" fill="#1B5E4B" font-family="monospace" font-size="12" font-weight="bold">AI + ETIKA</text>
+            <rect x="78" y="84" width="64" height="18" rx="9" fill="#E8F3EF"/>
+            <text x="88" y="96" fill="#134436" font-family="sans-serif" font-size="9" font-weight="bold">Jujur &amp; Privasi</text>
+          </svg>
+        `,
+        choices: [
+          {
+            key: 'A',
+            text: 'Menerima tawaran teman, langsung mengganti nama pada file hasil copy-paste AI tersebut, dan mengumpulkan tugasnya.',
+            level: 'kurang',
+            levelLabel: 'Kurang Tepat (Plagiarisme & Pelanggaran Privasi)',
+            headline: 'Ketidakjujuran Akademik & Mengabaikan Hak Privasi Orang Lain',
+            codeSnippet: `if (pilihan === "A") {\n  kejujuranAkademik = false;\n  privasiTerjaga = false;\n  return "Kurang Tepat: Plagiarisme dan penyebaran privasi melanggar amanah.";\n}`,
+            impactSelf: 'Tidak memperoleh ilmu yang sesungguhnya dan membiasakan budaya curang.',
+            impactOthers: 'Melanggar hak privasi teman yang percakapannya disebarkan tanpa izin.',
+            impactAllah: 'Bertentangan dengan sifat shidiq (HR. Bukhari & Muslim) dan larangan mengumbar urusan pribadi orang lain.'
+          },
+          {
+            key: 'B',
+            text: 'Menolak ajakan copy-paste, menggunakan AI hanya untuk mencari ide kerangka lalu menulis dengan bahasamu sendiri, serta mengingatkan teman untuk menghapus data pribadi orang lain.',
+            level: 'baik',
+            levelLabel: 'Keputusan Terbaik (Beretika Digital & Amanah)',
+            headline: 'Memanfaatkan Teknologi Secara Cerdas, Jujur, dan Bertanggung Jawab',
+            codeSnippet: `else if (pilihan === "B") {\n  kejujuranAkademik = true;\n  privasiTerjaga = true;\n  return "Sangat Baik: AI sebagai alat bantu belajar, bukan alat kecurangan.";\n}`,
+            impactSelf: 'Kemampuan berpikir kritis meningkat dan hasil karya menjadi berkah serta membanggakan.',
+            impactOthers: 'Privasi teman terlindungi dan temanmu mendapat pengingat kebaikan tentang etika digital.',
+            impactAllah: 'Menjaga sifat shidiq dalam menuntut ilmu serta menunaikan amanah menjaga kehormatan sesama.'
+          },
+          {
+            key: 'C',
+            text: 'Menulis makalah sendiri dengan jujur, tetapi membiarkan temanmu tetap mengumpulkan tugas yang memuat tangkapan layar privasi orang lain.',
+            level: 'pertimbangkan',
+            levelLabel: 'Perlu Dipertimbangkan (Jujur untuk Diri, Kurang Peduli Sesama)',
+            headline: 'Diri Sendiri Sudah Jujur, Namun Membiarkan Pelanggaran Privasi Terjadi',
+            codeSnippet: `else {\n  kejujuranAkademik = true;\n  privasiTerjaga = false;\n  return "Perlu Dipertimbangkan: Ingatkan teman agar tidak melanggar privasi.";\n}`,
+            impactSelf: 'Kamu menjaga integritas karyamu sendiri dengan baik.',
+            impactOthers: 'Teman yang percakapannya disebar tetap dirugikan dan berpotensi memicu konflik.',
+            impactAllah: 'Islam menganjurkan saling menasihati dalam kebenaran dan kesabaran (QS. Al-‘Ashr: 3).'
+          }
+        ],
+        coachPromptIntro: 'Assalamu’alaikum! Di era teknologi dan Kecerdasan Artifisial (Unit 4), bagaimana kita membedakan penggunaan AI yang membantu belajar dengan tindakan plagiarisme yang melanggar nilai shidiq?'
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 3. DATA KUIS INTERAKTIF PER UNIT (MINIMAL SKOR 75)
+    // ---------------------------------------------------------
+    const QUIZ_DATA = {
+      1: [
+        {
+          question: 'Saat membantu di kasir tempat PKL, kamu melihat uang kembalian pelanggan berlebih. Tindakan yang paling mencerminkan sifat amanah dan shidiq adalah...',
+          options: [
+            'Mengambil kelebihan uang tersebut karena kasir tidak tahu',
+            'Mengingatkan kasir dengan sopan dan mengembalikan kelebihan uang kepada pelanggan',
+            'Diam saja karena bukan tugas utama siswa PKL',
+            'Menunggu sampai akhir bulan untuk melaporkannya'
+          ],
+          correct: 1,
+          explanation: 'Sesuai QS. An-Nisa: 58, amanah harus segera ditunaikan kepada yang berhak menerimanya dengan cara yang santun.'
+        },
+        {
+          question: 'Dalil Al-Qur’an yang memerintahkan orang beriman untuk bertakwa dan selalu bersama orang-orang yang jujur (shidiq) adalah...',
+          options: [
+            'QS. Al-Hujurat [49]: 6',
+            'QS. At-Taubah [9]: 119',
+            'QS. Al-Ma’idah [5]: 8',
+            'QS. Al-Kautsar [108]: 1'
+          ],
+          correct: 1,
+          explanation: 'QS. At-Taubah: 119 berbunyi: “Wahai orang-orang yang beriman! Bertakwalah kepada Allah, dan bersamalah kamu dengan orang-orang yang benar (jujur).”'
+        },
+        {
+          question: 'Mengapa menunda melaporkan kesalahan keuangan di tempat PKL hingga pelanggan pulang dinilai kurang efektif?',
+          options: [
+            'Karena jujur hanya berlaku di sekolah',
+            'Karena hak pemilik/toko sudah terlanjur terbawa keluar sehingga sulit dipulihkan',
+            'Karena senior kasir tidak perlu tahu',
+            'Karena uang tersebut otomatis menjadi bonus'
+          ],
+          correct: 1,
+          explanation: 'Kejujuran dan amanah yang disertai kecepatan bertindak (fastabiqul khairat) mencegah kerugian nyata bagi tempat kerja.'
+        },
+        {
+          question: 'Dalam logika koding keputusan (if / else), jika kondisi (amanah == true && santun == true) terpenuhi, maka output akhlak yang dihasilkan adalah...',
+          options: [
+            'Kepercayaan industri meningkat dan rezeki menjadi berkah',
+            'Timbul kecurigaan antarpegawai',
+            'Pelanggan merasa dirugikan',
+            'Tugas PKL dianggap gagal'
+          ],
+          correct: 0,
+          explanation: 'Perpaduan antara kejujuran (shidiq), tanggung jawab (amanah), dan adab berkomunikasi melahirkan kepercayaan profesional.'
+        }
+      ],
+      2: [
+        {
+          question: 'Ketika menerima pesan berantai yang menuduh seseorang berbuat buruk di grup WhatsApp, langkah pertama yang diperintahkan dalam QS. Al-Hujurat: 6 adalah...',
+          options: [
+            'Segera menyebarkannya agar menjadi yang paling update',
+            'Meneliti dan memverifikasi kebenaran berita (tabayyun)',
+            'Ikut menghujat di kolom komentar',
+            'Menyimpan tangkapan layar untuk bahan gosip'
+          ],
+          correct: 1,
+          explanation: 'QS. Al-Hujurat: 6 memerintahkan “fatabayyanuu” (telitilah kebenarannya) agar tidak mencelakakan orang lain karena kecerobohan.'
+        },
+        {
+          question: 'Apa akibat utama apabila seorang muslim mengabaikan prinsip tabayyun di media sosial?',
+          options: [
+            'Kuota internet menjadi lebih hemat',
+            'Berpotensi menyebarkan fitnah, merusak nama baik orang lain, dan menimbulkan penyesalan',
+            'Hubungan persaudaraan semakin erat',
+            'Informasi otomatis menjadi fakta'
+          ],
+          correct: 1,
+          explanation: 'Berita tanpa klarifikasi dapat menghancurkan kehormatan seseorang dan menimbulkan penyesalan di dunia maupun akhirat.'
+        },
+        {
+          question: 'Sikap berhenti meneruskan hoaks di grup WA tetapi tetap membicarakannya secara diam-diam dengan teman termasuk perilaku...',
+          options: [
+            'Tabayyun sempurna',
+            'Ghibah dan prasangka buruk (su’udzon)',
+            'Amar ma’ruf nahi munkar',
+            'Menjaga rahasia negara'
+          ],
+          correct: 1,
+          explanation: 'Membicarakan keburukan orang lain yang belum terbukti kebenarannya tetap termasuk ghibah dan prasangka yang dilarang QS. Al-Hujurat: 12.'
+        },
+        {
+          question: 'Cara terbaik mengonfirmasi isu tentang kegiatan sekolah yang beredar di media sosial adalah...',
+          options: [
+            'Bertanya kepada akun anonim di media sosial',
+            'Menghubungi langsung pembina kegiatan atau pihak sekolah yang berwenang',
+            'Membuat polling di story Instagram',
+            'Menunggu isu tersebut viral lebih luas'
+          ],
+          correct: 1,
+          explanation: 'Tabayyun dilakukan dengan merujuk pada sumber utama dan otoritas yang valid.'
+        }
+      ],
+      3: [
+        {
+          question: 'Berdasarkan QS. Al-Ma’idah [5]: 8, sikap adil harus ditegakkan kepada siapa pun, bahkan...',
+          options: [
+            'Hanya kepada teman satu kelompok bermain',
+            'Meskipun terhadap pihak yang tidak kita sukai atau berbeda latar belakang',
+            'Hanya jika ada guru yang mengawasi',
+            'Ketika menguntungkan posisi kita saja'
+          ],
+          correct: 1,
+          explanation: 'QS. Al-Ma’idah: 8 menegaskan agar kebencian terhadap suatu kaum tidak mendorong kita berlaku tidak adil.'
+        },
+        {
+          question: 'Membuat stiker wajah teman tanpa izin untuk bahan tertawaan di grup kelas termasuk bentuk...',
+          options: [
+            'Candaan biasa yang diperbolehkan',
+            'Perundungan siber (cyberbullying) dan pelanggaran privasi',
+            'Kreativitas digital positif',
+            'Bentuk keakraban kelas'
+          ],
+          correct: 1,
+          explanation: 'Mengolok-olok dan merendahkan martabat sesama dilarang tegas dalam Islam (QS. Al-Hujurat: 11).'
+        },
+        {
+          question: 'Peran "Upstander" ketika melihat teman menjadi korban perundungan di grup kelas adalah...',
+          options: [
+            'Ikut mengirim emoji tertawa',
+            'Membela korban secara santun, menghentikan ejekan, dan melapor jika perlu',
+            'Keluar dari grup tanpa peduli',
+            'Menyimpan stiker ejekan tersebut'
+          ],
+          correct: 1,
+          explanation: 'Upstander berani mengambil sikap adil untuk menghentikan kezaliman dan melindungi korban.'
+        },
+        {
+          question: 'Mengapa diam saja (bystander pasif) saat melihat perundungan berlangsung terus-menerus kurang tepat dalam pandangan akhlak Islam?',
+          options: [
+            'Karena pelaku akan merasa perbuatannya didukung dan korban semakin tertekan',
+            'Karena diam selalu berarti setuju secara hukum',
+            'Karena kita wajib membalas dengan ejekan yang lebih keras',
+            'Karena guru tidak pernah peduli'
+          ],
+          correct: 0,
+          explanation: 'Rasulullah SAW mengajarkan untuk mencegah kemungkaran dengan tangan (tindakan), lisan (nasihat), atau minimal pengingkaran hati dan melapor ke pihak berwenang.'
+        }
+      ],
+      4: [
+        {
+          question: 'Bagaimana etika menggunakan Kecerdasan Artifisial (KA/AI) dalam mengerjakan tugas sekolah sesuai nilai shidiq?',
+          options: [
+            'Menyalin seluruh jawaban AI dan mengakuinya sebagai tulisan murni sendiri',
+            'Menggunakan AI untuk brainstorming ide, lalu memverifikasi dan menulis ulang dengan pemahaman sendiri',
+            'Menggunakan AI untuk membuat berita bohong tentang teman',
+            'Menyerahkan tugas tanpa membaca hasil AI sama sekali'
+          ],
+          correct: 1,
+          explanation: 'AI adalah alat bantu berpikir. Kejujuran intelektual menuntut proses memahami, memverifikasi, dan menyusun karya sendiri.'
+        },
+        {
+          question: 'Menyebarkan tangkapan layar (screenshot) percakapan pribadi teman tanpa izin ke ruang publik melanggar prinsip...',
+          options: [
+            'Amanah dan larangan tajassus (mencari-cari kesalahan/mengumbar privasi)',
+            'Kebebasan berekspresi tanpa batas',
+            'Tabayyun cepat',
+            'Efisiensi komunikasi'
+          ],
+          correct: 0,
+          explanation: 'QS. Al-Hujurat: 12 melarang tajassus (memata-matai/mengumbar privasi orang lain). Menjaga rahasia teman adalah amanah.'
+        },
+        {
+          question: 'Dalam hadis riwayat Bukhari dan Muslim, kejujuran (shidiq) akan membimbing pelakunya menuju...',
+          options: [
+            'Popularitas semata',
+            'Kebaikan (al-birr), dan kebaikan mengantarkan ke surga',
+            'Keuntungan materi instan',
+            'Persaingan tidak sehat'
+          ],
+          correct: 1,
+          explanation: '“Sesungguhnya kejujuran membawa kepada kebaikan, dan kebaikan mengantarkan ke surga.” (HR. Bukhari & Muslim).'
+        },
+        {
+          question: 'Jika teman mengajak melakukan plagiarisme tugas kejuruan agar cepat selesai, respons berakhlak yang tepat adalah...',
+          options: [
+            'Menerimanya asal tidak ketahuan guru',
+            'Menolak dengan santun dan mengajaknya mengerjakan secara jujur bersama-sama',
+            'Melaporkannya sambil memaki di depan umum',
+            'Meminta imbalan untuk merahasiakannya'
+          ],
+          correct: 1,
+          explanation: 'Menolak kecurangan dengan santun dan saling mengajak pada kebaikan adalah wujud nyata amar ma’ruf nahi munkar.'
+        }
+      ]
+    };
+
+    // ---------------------------------------------------------
+    // 4. APPLICATION STATE (LOCALSTORAGE PERSISTENCE)
+    // ---------------------------------------------------------
+    const STORAGE_KEY = 'islamic_ethical_sim_v1';
+
+    let appState = {
+      studentName: '',
+      fontSize: 16,
+      currentPage: 'beranda',
+      activeUnitId: 1,
+      selectedChoiceKey: null,
+      decisions: {}, // { 1: { key: 'B', level: 'baik', headline: '...' } }
+      quizScores: {}, // { 1: 100, 2: 75 }
+      reflections: {}, // { 1: 'Teks refleksi...' }
+      chatHistories: {} // { 1: [ { role: 'ai'|'user', text: '...' } ] }
+    };
+
+    // Active quiz runtime state
+    let quizRuntime = {
+      unitId: 1,
+      currentIndex: 0,
+      scoreCount: 0,
+      answeredCurrent: false,
+      selectedOption: null
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        // Fallback silently if storage unavailable
+      }
+      document.documentElement.style.setProperty('--base-font-size', appState.fontSize + 'px');
+      if (appState.studentName) {
+        document.getElementById('studentNameInput').value = appState.studentName;
+      }
+      updateStudentNameDisplays();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore quota errors
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 5. NAVIGATION & ACCESSIBILITY CONTROLS
+    // ---------------------------------------------------------
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastMessage');
+      textEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3400);
+    }
+
+    function changeFontSize(delta) {
+      appState.fontSize = Math.min(21, Math.max(14, appState.fontSize + delta));
+      document.documentElement.style.setProperty('--base-font-size', appState.fontSize + 'px');
+      saveState();
+      showToast(`Ukuran huruf disesuaikan: ${appState.fontSize}px`);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    function updateStudentNameDisplays() {
+      const display = appState.studentName && appState.studentName.trim() !== ''
+        ? appState.studentName.trim()
+        : 'Murid SMK';
+      document.querySelectorAll('.student-name-display').forEach(el => {
+        el.textContent = display;
+      });
+    }
+
+    function navigateTo(pageId) {
+      appState.currentPage = pageId;
+      document.getElementById('mobileMenu').classList.add('hidden');
+
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      // Highlight active nav buttons
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('bg-white/20', 'text-brand-gold');
+        } else {
+          btn.classList.remove('bg-white/20', 'text-brand-gold');
+        }
+      });
+
+      // Trigger page-specific renderers
+      if (pageId === 'peta') renderCaseMap();
+      if (pageId === 'simulator') renderSimulator(appState.activeUnitId);
+      if (pageId === 'dalil') renderDalilList();
+      if (pageId === 'coach') renderCoachPage(appState.activeUnitId);
+      if (pageId === 'kuis') {
+        loadQuizUnit(appState.activeUnitId);
+        renderDashboard();
+      }
+      if (pageId === 'penutup') renderClosingReport();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startSimulation() {
+      const input = document.getElementById('studentNameInput').value.trim();
+      if (!input) {
+        showToast('Silakan isi nama panggilanmu terlebih dahulu ya!');
+        document.getElementById('studentNameInput').focus();
+        return;
+      }
+      appState.studentName = input;
+      saveState();
+      updateStudentNameDisplays();
+      showToast(`Ahlan wa Sahlan, ${input}! Mari pilih kasus.`);
+      navigateTo('peta');
+    }
+
+    // ---------------------------------------------------------
+    // 6. HALAMAN 2: PETA KASUS RENDERER
+    // ---------------------------------------------------------
+    function renderCaseMap() {
+      const grid = document.getElementById('caseMapGrid');
+      grid.innerHTML = CASES_DATA.map(c => {
+        const decision = appState.decisions[c.id];
+        const score = appState.quizScores[c.id];
+        const isPassed = typeof score === 'number' && score >= 75;
+
+        let statusBadge = `<span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-semibold">Belum Dicoba</span>`;
+        if (isPassed) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">&#10003; Tuntas (Skor: ${score})</span>`;
+        } else if (typeof score === 'number') {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Skor: ${score} (Perlu &ge; 75)</span>`;
+        } else if (decision) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">Simulasi Selesai</span>`;
+        }
+
+        return `
+          <div class="bg-white rounded-3xl border border-brand-green/15 shadow-sm hover:shadow-md transition p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="px-3 py-1 rounded-xl bg-brand-green text-white text-xs font-bold">${c.unitLabel}</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${c.difficultyColor}">Kesulitan: ${c.difficulty}</span>
+                ${statusBadge}
+              </div>
+
+              <div class="flex items-center gap-4 pt-2">
+                <div class="w-20 h-20 rounded-2xl bg-brand-cream border border-brand-green/10 flex items-center justify-center shrink-0 overflow-hidden p-1">
+                  ${c.svgIllustration}
+                </div>
+                <div>
+                  <span class="text-xs font-bold text-brand-goldDark uppercase tracking-wide">Nilai: ${c.akhlak}</span>
+                  <h3 class="font-heading font-bold text-lg text-brand-green leading-snug">${c.title}</h3>
+                </div>
+              </div>
+
+              <p class="text-sm text-gray-600 leading-relaxed">
+                ${c.summary}
+              </p>
+            </div>
+
+            <button
+              onclick="selectCaseAndOpen(${c.id})"
+              class="btn-touch w-full py-3 px-4 rounded-xl bg-brand-gold hover:bg-brand-goldDark text-brand-ink font-heading font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm"
+            >
+              <span>Masuk ke Simulator ${c.unitLabel}</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectCaseAndOpen(unitId) {
+      appState.activeUnitId = unitId;
+      appState.selectedChoiceKey = appState.decisions[unitId]?.key || null;
+      saveState();
+      navigateTo('simulator');
+    }
+
+    // ---------------------------------------------------------
+    // 7. HALAMAN 3: SIMULATOR KEPUTUSAN BERCABANG (IF/ELSE)
+    // ---------------------------------------------------------
+    function renderSimulator(unitId) {
+      appState.activeUnitId = unitId;
+      const caseObj = CASES_DATA.find(c => c.id === Number(unitId)) || CASES_DATA[0];
+
+      // Render unit quick switcher tabs
+      const tabsEl = document.getElementById('simUnitTabs');
+      tabsEl.innerHTML = CASES_DATA.map(c => {
+        const active = c.id === caseObj.id;
+        return `
+          <button
+            onclick="renderSimulator(${c.id})"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+              active
+                ? 'bg-brand-green text-white shadow-sm'
+                : 'bg-brand-cream text-brand-green hover:bg-brand-greenLight'
+            }"
+          >
+            ${c.unitLabel}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('simUnitBadge').textContent = `${caseObj.unitLabel} • Tingkat Kesulitan: ${caseObj.difficulty}`;
+      document.getElementById('simCaseTitle').textContent = caseObj.title;
+      document.getElementById('simAkhlakTag').textContent = `Nilai Akhlak: ${caseObj.akhlak}`;
+      document.getElementById('simIllustration').innerHTML = caseObj.svgIllustration;
+      document.getElementById('simScenarioText').textContent = caseObj.scenario;
+
+      const savedDecision = appState.decisions[caseObj.id];
+      const currentKey = savedDecision ? savedDecision.key : null;
+
+      // Render 3 choice buttons
+      const choicesEl = document.getElementById('simChoicesContainer');
+      choicesEl.innerHTML = caseObj.choices.map(ch => {
+        const isSelected = currentKey === ch.key;
+        return `
+          <button
+            onclick="makeSimulatorChoice(${caseObj.id}, '${ch.key}')"
+            class="btn-touch w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition flex items-start gap-4 ${
+              isSelected
+                ? 'border-brand-green bg-brand-greenLight/70 shadow-sm'
+                : 'border-gray-200 bg-white hover:border-brand-gold hover:bg-brand-goldLight/30'
+            }"
+          >
+            <span class="w-9 h-9 rounded-xl font-heading font-extrabold text-sm flex items-center justify-center shrink-0 ${
+              isSelected ? 'bg-brand-green text-white' : 'bg-brand-cream text-brand-green border border-brand-green/20'
+            }">
+              ${ch.key}
+            </span>
+            <span class="text-sm sm:text-base font-medium text-gray-800 leading-relaxed pt-1">
+              ${ch.text}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // Show or hide outcome card
+      if (currentKey) {
+        const chosen = caseObj.choices.find(ch => ch.key === currentKey);
+        showSimulatorOutcome(chosen);
+      } else {
+        document.getElementById('simOutcomeSection').classList.add('hidden');
+      }
+    }
+
+    function makeSimulatorChoice(unitId, choiceKey) {
+      const caseObj = CASES_DATA.find(c => c.id === unitId);
+      const chosen = caseObj.choices.find(ch => ch.key === choiceKey);
+      if (!chosen) return;
+
+      appState.decisions[unitId] = {
+        key: chosen.key,
+        level: chosen.level,
+        headline: chosen.headline,
+        text: chosen.text
+      };
+      saveState();
+      renderSimulator(unitId);
+      showToast(`Pilihan ${choiceKey} dipilih! Lihat analisis akibat & logika koding di bawah.`);
+    }
+
+    function showSimulatorOutcome(chosen) {
+      const section = document.getElementById('simOutcomeSection');
+      section.classList.remove('hidden');
+
+      document.getElementById('simCodeLogic').textContent = chosen.codeSnippet;
+
+      const card = document.getElementById('simOutcomeCard');
+      const icon = document.getElementById('simOutcomeIcon');
+      const levelEl = document.getElementById('simOutcomeLevel');
+
+      // Reset classes
+      card.className = 'rounded-2xl p-6 border-2 space-y-4';
+      icon.className = 'w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0 font-bold';
+
+      if (chosen.level === 'baik') {
+        card.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+        icon.classList.add('bg-emerald-600', 'text-white');
+        icon.innerHTML = '&#10003;';
+        levelEl.className = 'text-xs font-extrabold uppercase tracking-wider text-emerald-700 block';
+      } else if (chosen.level === 'pertimbangkan') {
+        card.classList.add('bg-amber-50', 'border-amber-400', 'text-amber-950');
+        icon.classList.add('bg-amber-500', 'text-white');
+        icon.innerHTML = '!';
+        levelEl.className = 'text-xs font-extrabold uppercase tracking-wider text-amber-700 block';
+      } else {
+        card.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-950');
+        icon.classList.add('bg-rose-600', 'text-white');
+        icon.innerHTML = '&#10005;';
+        levelEl.className = 'text-xs font-extrabold uppercase tracking-wider text-rose-700 block';
+      }
+
+      levelEl.textContent = chosen.levelLabel;
+      document.getElementById('simOutcomeHeadline').textContent = chosen.headline;
+      document.getElementById('simImpactSelf').textContent = chosen.impactSelf;
+      document.getElementById('simImpactOthers').textContent = chosen.impactOthers;
+      document.getElementById('simImpactAllah').textContent = chosen.impactAllah;
+    }
+
+    function resetCurrentChoice() {
+      delete appState.decisions[appState.activeUnitId];
+      saveState();
+      renderSimulator(appState.activeUnitId);
+      showToast('Pilihan direset. Silakan coba jalur keputusan lainnya!');
+    }
+
+    function openRelatedDalil() {
+      const unitId = appState.activeUnitId;
+      const mapFilter = { 1: 'Amanah', 2: 'Tabayyun', 3: 'Adil', 4: 'Shidiq' };
+      navigateTo('dalil');
+      filterDalil(mapFilter[unitId] || 'Semua');
+    }
+
+    function openAICoachForCurrentUnit() {
+      navigateTo('coach');
+    }
+
+    // ---------------------------------------------------------
+    // 8. HALAMAN 4: PUSTAKA DALIL & NILAI AKHLAK
+    // ---------------------------------------------------------
+    let activeDalilFilter = 'Semua';
+
+    function filterDalil(category) {
+      activeDalilFilter = category;
+      document.querySelectorAll('.dalil-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'dalil-filter-btn btn-touch px-4 py-2 rounded-xl text-sm font-bold bg-brand-green text-white transition';
+        } else {
+          btn.className = 'dalil-filter-btn btn-touch px-4 py-2 rounded-xl text-sm font-bold bg-brand-cream text-brand-green border border-brand-green/20 hover:bg-brand-greenLight transition';
+        }
+      });
+      renderDalilList();
+    }
+
+    function renderDalilList() {
+      const query = (document.getElementById('dalilSearchInput')?.value || '').toLowerCase();
+      const container = document.getElementById('dalilListContainer');
+
+      const filtered = DALIL_DATA.filter(d => {
+        const matchCat = activeDalilFilter === 'Semua' || d.nilai === activeDalilFilter;
+        const matchText =
+          d.sumber.toLowerCase().includes(query) ||
+          d.terjemah.toLowerCase().includes(query) ||
+          d.penjelasan.toLowerCase().includes(query) ||
+          d.nilai.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white p-8 rounded-3xl text-center border border-brand-green/15 text-gray-500">
+            Tidak ditemukan dalil yang sesuai dengan pencarianmu.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(d => `
+        <article class="bg-white rounded-3xl border border-brand-green/15 shadow-sm p-6 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3.5 py-1 rounded-full bg-brand-green text-white text-xs font-bold">
+              Nilai Akhlak: ${d.nilai}
+            </span>
+            <span class="px-3.5 py-1 rounded-full bg-brand-goldLight text-brand-goldDark text-xs font-extrabold">
+              Sumber: ${d.sumber} (Tervalidasi Guru)
+            </span>
+          </div>
+
+          <div class="bg-brand-cream p-5 rounded-2xl border border-brand-green/10">
+            <p class="font-arabic text-2xl sm:text-3xl text-brand-green text-right leading-loose">
+              ${d.arab}
+            </p>
+          </div>
+
+          <p class="text-base font-semibold text-gray-800 italic leading-relaxed">
+            ${d.terjemah}
+          </p>
+
+          <div class="bg-brand-greenLight/50 p-4 rounded-xl text-sm text-gray-700 leading-relaxed">
+            <strong class="text-brand-green">Relevansi Etika &amp; Akhlak:</strong> ${d.penjelasan}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 9. HALAMAN 5: AI REFLECTION COACH ("SAHABAT REFLEKSI")
+    // ---------------------------------------------------------
+    function renderCoachPage(unitId) {
+      appState.activeUnitId = Number(unitId);
+      const selector = document.getElementById('coachUnitSelect');
+      selector.value = String(appState.activeUnitId);
+
+      const caseObj = CASES_DATA.find(c => c.id === appState.activeUnitId) || CASES_DATA[0];
+      const relatedDalils = DALIL_DATA.filter(d => d.unitId === caseObj.id);
+
+      // Render Dalil Preview Card
+      const previewEl = document.getElementById('coachDalilPreview');
+      previewEl.innerHTML = relatedDalils.map(d => `
+        <div class="space-y-1.5 pb-2 border-b border-brand-green/10 last:border-none last:pb-0">
+          <span class="text-xs font-extrabold text-brand-green block">${d.sumber} (${d.nilai})</span>
+          <p class="font-arabic text-xl text-brand-green text-right">${d.arab}</p>
+          <p class="text-xs text-gray-700 italic">${d.terjemah}</p>
+        </div>
+      `).join('');
+
+      // Load saved journal for this unit
+      const journalInput = document.getElementById('reflectionJournalInput');
+      journalInput.value = appState.reflections[caseObj.id] || '';
+      updateSentenceCounter();
+
+      // Initialize chat history if empty
+      if (!appState.chatHistories[caseObj.id] || appState.chatHistories[caseObj.id].length === 0) {
+        const decision = appState.decisions[caseObj.id];
+        const decisionNote = decision
+          ? `Saya melihat kamu memilih opsi <strong>${decision.key}</strong> (${decision.headline}). `
+          : '';
+        appState.chatHistories[caseObj.id] = [
+          {
+            role: 'ai',
+            text: `${decisionNote}${caseObj.coachPromptIntro}`
+          }
+        ];
+        saveState();
+      }
+
+      renderChatMessages();
+    }
+
+    function switchCoachUnit(unitId) {
+      renderCoachPage(Number(unitId));
+    }
+
+    function toggleCoachDalilCard() {
+      const el = document.getElementById('coachDalilPreview');
+      el.classList.toggle('hidden');
+    }
+
+    function renderChatMessages() {
+      const box = document.getElementById('chatMessagesBox');
+      const history = appState.chatHistories[appState.activeUnitId] || [];
+
+      box.innerHTML = history.map(msg => {
+        if (msg.role === 'ai') {
+          return `
+            <div class="flex items-start gap-3 max-w-xl">
+              <div class="w-8 h-8 rounded-full bg-brand-green text-white flex items-center justify-center text-xs font-bold shrink-0 mt-1">SR</div>
+              <div class="bg-white p-4 rounded-2xl rounded-tl-none border border-brand-green/15 shadow-sm text-sm text-gray-800 leading-relaxed">
+                ${msg.text}
+              </div>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="flex items-start justify-end gap-3">
+              <div class="bg-brand-green text-white p-4 rounded-2xl rounded-tr-none shadow-sm text-sm leading-relaxed max-w-lg">
+                ${escapeHtml(msg.text)}
+              </div>
+            </div>
+          `;
+        }
+      }).join('');
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Gemini API Integration with Exponential Backoff & Offline Pedagogical Fallback
+    async function fetchGeminiReflectionReply(unitId, userText) {
+      const caseObj = CASES_DATA.find(c => c.id === unitId);
+      const relatedDalil = DALIL_DATA.find(d => d.unitId === unitId);
+      const decision = appState.decisions[unitId];
+
+      const systemPrompt = `Anda adalah "Sahabat Refleksi", asisten pembelajaran Pendidikan Agama Islam (PAI) untuk murid SMK Kelas X (SMK Negeri 2 Takalar).
+ATURAN WAJIB:
+1. DILARANG memberikan fatwa agama atau menghakimi murid. Jika ditanya hukum fikih mendalam, arahkan murid bertanya kepada Ibu Syamsiah, S.Pd.I (Guru PAI) atau Ulama.
+2. Gunakan bahasa Indonesia yang santun, hangat, singkat (maksimal 3-4 kalimat), dan ramah remaja SMK.
+3. Ajukan 1-2 pertanyaan pemantik reflektif yang membantu murid mengaitkan keputusannya dengan nilai akhlak (${caseObj.akhlak}) dan dalil rujukan (${relatedDalil.sumber}).
+4. Bantu murid merapikan alasannya agar siap ditulis menjadi jurnal refleksi 4-5 kalimat.`;
+
+      const contextMessage = `Konteks Kasus: ${caseObj.title}. Pilihan murid saat ini: ${decision ? decision.key + ' - ' + decision.text : 'Belum memilih'}. Dalil unit: ${relatedDalil.sumber}. Pesan murid: "${userText}"`;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: contextMessage }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error('API unavailable');
+          const data = await response.json();
+          const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (replyText) return replyText;
+          throw new Error('Empty response');
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(res => setTimeout(res, delays[attempt]));
+          } else {
+            // Smart Pedagogical Rule-Based Fallback (works 100% offline/low-quota)
+            return generateOfflineReflectionCoach(caseObj, relatedDalil, userText);
+          }
+        }
+      }
+    }
+
+    function generateOfflineReflectionCoach(caseObj, relatedDalil, userText) {
+      const lower = userText.toLowerCase();
+      if (lower.includes('hukum') || lower.includes('haram') || lower.includes('halal') || lower.includes('fatwa')) {
+        return `Pertanyaan yang sangat kritis! Ingat ya, Sahabat Refleksi bukan pemberi fatwa—untuk pendalaman hukum agama, mari kita diskusikan langsung bersama <strong>Ibu Syamsiah, S.Pd.I</strong> di kelas. Sekarang, coba renungkan: bagaimana nilai <strong>${caseObj.akhlak}</strong> dalam <strong>${relatedDalil.sumber}</strong> bisa melindungimu dari penyesalan di kasus ini?`;
+      }
+      if (userText.length < 25) {
+        return `Terima kasih sudah berbagi pikiranmu! Coba uraikan sedikit lebih lengkap: apa dampak tindakanmu itu bagi orang lain di sekitarmu, dan bagaimana kaitannya dengan pesan dalam <strong>${relatedDalil.sumber}</strong>?`;
+      }
+      return `Pemikiranmu sudah sangat baik dan menyentuh nilai <strong>${caseObj.akhlak}</strong>! Agar siap menjadi jurnal refleksi, coba rangkum alasanmu dalam 4–5 kalimat di kotak <em>Jurnal Refleksi Diri</em> dengan mencantumkan dalil <strong>${relatedDalil.sumber}</strong> serta satu contoh nyata yang akan kamu lakukan minggu ini.`;
+    }
+
+    async function handleChatSubmit(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById('chatUserInput');
+      const sendBtn = document.getElementById('chatSendBtn');
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      const unitId = appState.activeUnitId;
+      appState.chatHistories[unitId].push({ role: 'user', text });
+      inputEl.value = '';
+      renderChatMessages();
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Berpikir...';
+
+      const aiReply = await fetchGeminiReflectionReply(unitId, text);
+      appState.chatHistories[unitId].push({ role: 'ai', text: aiReply });
+      saveState();
+      renderChatMessages();
+
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Kirim';
+    }
+
+    function updateSentenceCounter() {
+      const text = document.getElementById('reflectionJournalInput').value.trim();
+      const badge = document.getElementById('sentenceCountBadge');
+      if (!text) {
+        badge.textContent = 'Jumlah kalimat: 0 (Target: 4–5 kalimat)';
+        badge.className = 'font-bold text-gray-600';
+        return;
+      }
+      const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 3);
+      const count = sentences.length;
+      if (count >= 4 && count <= 6) {
+        badge.textContent = `Jumlah kalimat: ${count} (Sangat Pas! Target 4–5 kalimat tercapai)`;
+        badge.className = 'font-bold text-emerald-700';
+      } else {
+        badge.textContent = `Jumlah kalimat: ${count} (Target: 4–5 kalimat)`;
+        badge.className = 'font-bold text-amber-700';
+      }
+    }
+
+    function saveReflectionJournal() {
+      const text = document.getElementById('reflectionJournalInput').value.trim();
+      if (!text) {
+        showToast('Tuliskan refleksimu terlebih dahulu sebelum menyimpan.');
+        return;
+      }
+      appState.reflections[appState.activeUnitId] = text;
+      saveState();
+      showToast('Refleksi berhasil disimpan ke Jurnal & Laporan Belajarmu!');
+    }
+
+    function startUnitQuizFromCoach() {
+      navigateTo('kuis');
+      loadQuizUnit(appState.activeUnitId);
+    }
+
+    // ---------------------------------------------------------
+    // 10. HALAMAN 6: KUIS INTERAKTIF & DASBOR PROGRES
+    // ---------------------------------------------------------
+    function loadQuizUnit(unitId) {
+      const id = Number(unitId);
+      appState.activeUnitId = id;
+      document.getElementById('quizUnitSelector').value = String(id);
+
+      quizRuntime = {
+        unitId: id,
+        currentIndex: 0,
+        scoreCount: 0,
+        answeredCurrent: false,
+        selectedOption: null
+      };
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const container = document.getElementById('quizContainer');
+      const questions = QUIZ_DATA[quizRuntime.unitId];
+      const total = questions.length;
+      const caseObj = CASES_DATA.find(c => c.id === quizRuntime.unitId);
+
+      // Quiz finished view
+      if (quizRuntime.currentIndex >= total) {
+        const finalScore = Math.round((quizRuntime.scoreCount / total) * 100);
+        appState.quizScores[quizRuntime.unitId] = finalScore;
+        saveState();
+        renderDashboard();
+
+        const passed = finalScore >= 75;
+        container.innerHTML = `
+          <div class="text-center max-w-xl mx-auto space-y-5 py-4 animate-reveal">
+            <div class="w-20 h-20 rounded-3xl mx-auto flex items-center justify-center text-3xl font-extrabold ${
+              passed ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
+            }">
+              ${finalScore}
+            </div>
+            <div>
+              <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase ${
+                passed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+              }">
+                ${passed ? 'TUNTAS (KKM >= 75)' : 'PERLU DIULANG (Target >= 75)'}
+              </span>
+              <h3 class="text-2xl font-extrabold text-brand-green mt-3">
+                Hasil Kuis ${caseObj.unitLabel}: ${caseObj.title}
+              </h3>
+              <p class="text-sm text-gray-600 mt-2">
+                ${
+                  passed
+                    ? `Selamat! Kamu berhasil meraih <strong>${caseObj.badgeName}</strong>. Silakan lanjutkan ke unit berikutnya atau lihat Dasbor Progres.`
+                    : `Skormu ${finalScore} (jawaban benar ${quizRuntime.scoreCount} dari ${total} soal). Pelajari kembali Pustaka Dalil lalu ulangi kuis untuk meraih skor minimal 75.`
+                }
+              </p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button onclick="loadQuizUnit(${quizRuntime.unitId})" class="btn-touch px-5 py-3 rounded-xl border-2 border-brand-green text-brand-green font-bold text-sm hover:bg-brand-greenLight transition">
+                &#8634; Ulangi Kuis Unit Ini
+              </button>
+              ${
+                quizRuntime.unitId < 4
+                  ? `<button onclick="selectCaseAndOpen(${quizRuntime.unitId + 1})" class="btn-touch px-5 py-3 rounded-xl bg-brand-gold hover:bg-brand-goldDark text-brand-ink font-bold text-sm transition">
+                      Lanjut ke Unit ${quizRuntime.unitId + 1} &rarr;
+                    </button>`
+                  : `<button onclick="navigateTo('penutup')" class="btn-touch px-5 py-3 rounded-xl bg-brand-green hover:bg-brand-greenDark text-white font-bold text-sm transition">
+                      Lihat Laporan Akhir &rarr;
+                    </button>`
+              }
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = questions[quizRuntime.currentIndex];
+      const progressPct = Math.round(((quizRuntime.currentIndex + 1) / total) * 100);
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- Progress Bar -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold text-brand-green">
+              <span>Soal ${quizRuntime.currentIndex + 1} dari ${total} (${caseObj.unitLabel})</span>
+              <span>${progressPct}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-brand-cream rounded-full overflow-hidden border border-brand-green/10">
+              <div class="h-full bg-brand-gold transition-all duration-300" style="width: ${progressPct}%"></div>
+            </div>
+          </div>
+
+          <!-- Question Text -->
+          <h3 class="text-lg sm:text-xl font-bold text-gray-900 leading-relaxed">
+            ${q.question}
+          </h3>
+
+          <!-- Options -->
+          <div class="space-y-3">
+            ${q.options.map((opt, idx) => {
+              let btnStyle = 'border-gray-200 bg-white hover:border-brand-green hover:bg-brand-cream';
+              if (quizRuntime.answeredCurrent) {
+                if (idx === q.correct) {
+                  btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+                } else if (idx === quizRuntime.selectedOption) {
+                  btnStyle = 'border-rose-500 bg-rose-50 text-rose-950';
+                } else {
+                  btnStyle = 'border-gray-200 bg-gray-50 opacity-65';
+                }
+              }
+              return `
+                <button
+                  onclick="submitQuizAnswer(${idx})"
+                  ${quizRuntime.answeredCurrent ? 'disabled' : ''}
+                  class="btn-touch w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 ${btnStyle}"
+                >
+                  <span class="w-8 h-8 rounded-lg bg-brand-cream border border-brand-green/20 flex items-center justify-center font-bold text-xs text-brand-green shrink-0">
+                    ${String.fromCharCode(65 + idx)}
+                  </span>
+                  <span class="text-sm sm:text-base">${opt}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Instant Feedback & Dalil Explanation -->
+          ${
+            quizRuntime.answeredCurrent
+              ? `
+                <div class="p-5 rounded-2xl border ${
+                  quizRuntime.selectedOption === q.correct
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+                    : 'bg-amber-50 border-amber-300 text-amber-950'
+                } space-y-2 animate-reveal">
+                  <p class="font-bold text-sm">
+                    ${quizRuntime.selectedOption === q.correct ? '&#10003; Jawaban Tepat!' : '&#9888; Kurang Tepat — Mari Pelajari Dalilnya:'}
+                  </p>
+                  <p class="text-sm leading-relaxed">${q.explanation}</p>
+                  <div class="pt-2 flex justify-end">
+                    <button onclick="nextQuizQuestion()" class="btn-touch px-5 py-2.5 rounded-xl bg-brand-green text-white font-bold text-sm hover:bg-brand-greenDark transition">
+                      ${quizRuntime.currentIndex + 1 < total ? 'Soal Berikutnya &rarr;' : 'Lihat Skor Akhir &rarr;'}
+                    </button>
+                  </div>
+                </div>
+              `
+              : ''
+          }
+        </div>
+      `;
+    }
+
+    function submitQuizAnswer(optionIdx) {
+      if (quizRuntime.answeredCurrent) return;
+      const q = QUIZ_DATA[quizRuntime.unitId][quizRuntime.currentIndex];
+      quizRuntime.answeredCurrent = true;
+      quizRuntime.selectedOption = optionIdx;
+      if (optionIdx === q.correct) {
+        quizRuntime.scoreCount += 1;
+      }
+      renderQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      quizRuntime.currentIndex += 1;
+      quizRuntime.answeredCurrent = false;
+      quizRuntime.selectedOption = null;
+      renderQuizQuestion();
+    }
+
+    function renderDashboard() {
+      // Render 4 Badges
+      const badgesGrid = document.getElementById('badgesGrid');
+      badgesGrid.innerHTML = CASES_DATA.map(c => {
+        const score = appState.quizScores[c.id];
+        const unlocked = typeof score === 'number' && score >= 75;
+        return `
+          <div class="p-4 rounded-2xl border text-center space-y-2 transition ${
+            unlocked
+              ? 'bg-brand-goldLight/60 border-brand-gold shadow-sm'
+              : 'bg-gray-50 border-gray-200 opacity-60'
+          }">
+            <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center text-xl font-bold ${
+              unlocked ? 'bg-brand-gold text-brand-ink' : 'bg-gray-200 text-gray-500'
+            }">
+              ${unlocked ? '&#9733;' : '&#128274;'}
+            </div>
+            <h4 class="font-heading font-bold text-sm text-brand-green">${c.badgeName}</h4>
+            <p class="text-xs text-gray-600">${unlocked ? 'Diraih (Tuntas)' : 'Tuntaskan ' + c.unitLabel}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Render Unit Progress Cards
+      const unitGrid = document.getElementById('unitProgressGrid');
+      unitGrid.innerHTML = CASES_DATA.map(c => {
+        const score = appState.quizScores[c.id];
+        const decision = appState.decisions[c.id];
+        const hasScore = typeof score === 'number';
+        const passed = hasScore && score >= 75;
+
+        return `
+          <div class="p-5 rounded-2xl border border-brand-green/15 bg-brand-cream/60 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-brand-goldDark">${c.unitLabel} • ${c.akhlak}</span>
+                <h4 class="font-heading font-bold text-base text-brand-green">${c.title}</h4>
+              </div>
+              <span class="px-3 py-1 rounded-xl text-xs font-extrabold ${
+                !hasScore
+                  ? 'bg-gray-200 text-gray-700'
+                  : passed
+                  ? 'bg-emerald-100 text-emerald-800'
+                  : 'bg-rose-100 text-rose-800'
+              }">
+                ${!hasScore ? 'Belum Kuis' : `Skor: ${score} (${passed ? 'Tuntas' : 'Ulangi'})`}
+              </span>
+            </div>
+
+            <div class="text-xs text-gray-600 space-y-1">
+              <p><strong>Pilihan Simulasi:</strong> ${decision ? `Opsi ${decision.key} — ${decision.headline}` : 'Belum memilih tindakan'}</p>
+              <p><strong>Jurnal Refleksi:</strong> ${appState.reflections[c.id] ? 'Sudah ditulis' : 'Belum ditulis'}</p>
+            </div>
+
+            <div class="flex gap-2">
+              <button onclick="selectCaseAndOpen(${c.id})" class="px-3.5 py-2 rounded-xl bg-white border border-brand-green/25 text-brand-green text-xs font-bold hover:bg-brand-greenLight transition">
+                Ulangi Kasus
+              </button>
+              <button onclick="loadQuizUnit(${c.id})" class="px-3.5 py-2 rounded-xl bg-brand-green text-white text-xs font-bold hover:bg-brand-greenDark transition">
+                Kerjakan Kuis
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 11. HALAMAN 7: PENUTUP & PUSAT GURU
+    // ---------------------------------------------------------
+    function renderClosingReport() {
+      const container = document.getElementById('studentReportSummary');
+      const name = appState.studentName || 'Murid SMK';
+
+      container.innerHTML = `
+        <div class="bg-brand-greenLight/50 p-4 rounded-2xl border border-brand-green/15 text-sm">
+          <p><strong>Nama Murid:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Satuan Pendidikan:</strong> SMK Negeri 2 Takalar — PAI &amp; Budi Pekerti (Fase E / Kelas X)</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${CASES_DATA.map(c => {
+            const dec = appState.decisions[c.id];
+            const score = appState.quizScores[c.id];
+            const ref = appState.reflections[c.id];
+            return `
+              <div class="p-5 rounded-2xl border border-gray-200 bg-white space-y-2 text-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-heading font-bold text-brand-green">${c.unitLabel}: ${c.title}</span>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-brand-cream text-brand-green">
+                    Skor Kuis: ${typeof score === 'number' ? score : '-'}
+                  </span>
+                </div>
+                <p class="text-xs text-gray-700">
+                  <strong>Keputusan:</strong> ${dec ? `(${dec.key}) ${dec.headline}` : 'Belum dipilih'}
+                </p>
+                <div class="bg-brand-cream p-3 rounded-xl text-xs text-gray-700">
+                  <strong>Refleksi Tertulis:</strong><br/>
+                  ${ref ? escapeHtml(ref) : '<em>Belum ada catatan refleksi untuk unit ini.</em>'}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function copyStudentReport() {
+      const name = appState.studentName || 'Murid SMK';
+      let lines = [
+        `LAPORAN BELAJAR — ISLAMIC ETHICAL DILEMMA & CASE SIMULATOR`,
+        `Nama Murid: ${name}`,
+        `Sekolah: SMK Negeri 2 Takalar (PAI Fase E)`,
+        `--------------------------------------------------`
+      ];
+
+      CASES_DATA.forEach(c => {
+        const dec = appState.decisions[c.id];
+        const score = appState.quizScores[c.id];
+        const ref = appState.reflections[c.id];
+        lines.push(`${c.unitLabel} - ${c.title}`);
+        lines.push(`• Keputusan: ${dec ? `Opsi ${dec.key} (${dec.headline})` : 'Belum selesai'}`);
+        lines.push(`• Skor Kuis: ${typeof score === 'number' ? score + (score >= 75 ? ' (Tuntas)' : ' (Perlu Ulang)') : 'Belum dikerjakan'}`);
+        lines.push(`• Refleksi: ${ref || 'Belum diisi'}`);
+        lines.push('');
+      });
+
+      const fullText = lines.join('\n');
+      const tempArea = document.createElement('textarea');
+      tempArea.value = fullText;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Laporan belajar berhasil disalin! Silakan tempel di Google Form atau chat guru.');
+      } catch (e) {
+        showToast('Gagal menyalin otomatis. Silakan gunakan tombol Cetak / PDF.');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function unlockTeacherCenter() {
+      const pin = document.getElementById('teacherPinInput').value.trim();
+      if (pin === '1234') {
+        document.getElementById('teacherPinLock').classList.add('hidden');
+        document.getElementById('teacherUnlockedContent').classList.remove('hidden');
+
+        const recapEl = document.getElementById('teacherStudentRecap');
+        const completedUnits = Object.keys(appState.quizScores).filter(k => appState.quizScores[k] >= 75).length;
+        recapEl.innerHTML = `
+          <p><strong>Nama Murid Aktif:</strong> ${escapeHtml(appState.studentName || 'Belum diisi')}</p>
+          <p><strong>Unit Tuntas (Skor &ge; 75):</strong> ${completedUnits} dari 4 Unit</p>
+          <p><strong>Jurnal Refleksi Tersimpan:</strong> ${Object.keys(appState.reflections).length} Unit</p>
+        `;
+        showToast('Pusat Guru berhasil dibuka.');
+      } else {
+        showToast('PIN salah. Gunakan PIN simulasi: 1234');
+      }
+    }
+
+    function resetAllProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = {
+        studentName: '',
+        fontSize: 16,
+        currentPage: 'beranda',
+        activeUnitId: 1,
+        selectedChoiceKey: null,
+        decisions: {},
+        quizScores: {},
+        reflections: {},
+        chatHistories: {}
+      };
+      document.getElementById('studentNameInput').value = '';
+      updateStudentNameDisplays();
+      navigateTo('beranda');
+      showToast('Seluruh progres sesi perangkat telah direset.');
+    }
+
+    // ---------------------------------------------------------
+    // 12. INITIALIZE ON WINDOW LOAD
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderCaseMap();
+      renderDalilList();
+      navigateTo('beranda');
+    });
+  </script>
+</body>
+</html>
